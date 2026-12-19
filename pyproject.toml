@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cathpro-cp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Standards-based cathodic protection engineering calculators (DNV-RP-B401, NACE SP0169, Dwight groundbed resistance, DC cable attenuation, and CP shunt current) by CathPro (JIAOZUO HUAYU MAGNESIUM CO., LTD.)."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [
   {name = "CathPro Engineering (JIAOZUO HUAYU MAGNESIUM CO., LTD.)", email = "sales@cathprocp.com"}
@@ -27,7 +28,6 @@ classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Topic :: Scientific/Engineering :: Chemistry",
   "Topic :: Scientific/Engineering :: Physics"
