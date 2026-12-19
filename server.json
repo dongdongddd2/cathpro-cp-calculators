@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.dongdongddd2/cathpro-cp-mcp",
+  "description": "Cathodic protection calculators (DNV-RP-B401/Dwight) & 160+ verified CathPro anode specs.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/dongdongddd2/cathpro-cp-calculators",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "cathpro-cp-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

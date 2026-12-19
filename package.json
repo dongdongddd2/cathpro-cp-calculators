@@ -1,0 +1,39 @@
+{
+  "name": "cathpro-cp-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for Cathodic Protection anode sizing (DNV-RP-B401, NACE SP0169, Dwight groundbed, IEC 60228 cable drop) and 160+ verified CathPro factory anode specifications.",
+  "mcpName": "io.github.dongdongddd2/cathpro-cp-mcp",
+  "license": "MIT",
+  "author": "CathPro Engineering (JIAOZUO HUAYU MAGNESIUM CO., LTD.) <sales@cathprocp.com>",
+  "homepage": "https://www.cathprocp.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dongdongddd2/cathpro-cp-calculators.git"
+  },
+  "bin": {
+    "cathpro-cp-mcp": "./bin/cathpro-cp-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "data/",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cathodic-protection",
+    "sacrificial-anode",
+    "dnv-rp-b401",
+    "nace-sp0169",
+    "corrosion-engineering",
+    "zinc-ribbon",
+    "magnesium-anode",
+    "aluminum-anode"
+  ]
+}

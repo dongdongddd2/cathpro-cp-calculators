@@ -99,4 +99,30 @@ Run `node test.js` to check the examples, unit conversions, rounding and invalid
 - [20GP shipping weight and pallet calculator](https://www.cathprocp.com/tools/anode-weight-container-calculator.html)
 - [Technical resources](https://www.cathprocp.com/technical-resources.html)
 
+---
+
+## MCP Server (`cathpro-cp-mcp`)
+
+Zero-dependency **Model Context Protocol (MCP)** server (`io.github.dongdongddd2/cathpro-cp-mcp`, v1.0.0) providing AI assistants and EPC procurement agents deterministic access to:
+1. `180` verified CathPro sacrificial & ICCP anode SKUs (dimensions, net/gross mass, alloy standards, live URLs, and datasheet PDFs).
+2. Standards-based cathodic protection engineering calculations (`DNV-RP-B401`, `NACE SP0169`, `H.B. Dwight 1936`, `IEC 60228`).
+3. Built-in compliance guardrails (`DNV TAS0000505` `HYAL` alloy material scope and US magnesium `FOB Qingdao / EXW` trade rule).
+
+### Quick Configuration (Claude Desktop / Cursor `mcp.json`)
+```json
+{
+  "mcpServers": {
+    "cathpro-cp": {
+      "command": "npx",
+      "args": ["-y", "cathpro-cp-mcp"]
+    }
+  }
+}
+```
+
+### Verification & Publish
+- Test locally: `node test/test_mcp_rpc.js`
+- Publish to npm: `npm publish --access public`
+- Publish to Official MCP Registry: `mcp-publisher login github && mcp-publisher publish`
+
 CathPro · Jiaozuo Huayu Magnesium Co., Ltd. · [sales@cathprocp.com](mailto:sales@cathprocp.com) · [WhatsApp](https://wa.me/8615978781890)
