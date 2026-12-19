@@ -1,8 +1,52 @@
-# Cathodic protection anode sizing
+# cathpro-cp: Open Cathodic Protection Engineering Library
+
+Zero-dependency Python library implementing core cathodic protection design formulas aligned with **DNV-RP-B401**, **NACE SP0169 / AMPP**, **ISO 15589**, and **H.B. Dwight (1936)** groundbed equations.
+
+Maintained by **CathPro** (`JIAOZUO HUAYU MAGNESIUM CO., LTD.`, est. 2001, Jiaozuo, Henan, China):
+- Official Engineering Hub & Datasheets: https://www.cathprocp.com
+- Online Interactive CP Calculators: https://www.cathprocp.com/tools/cathodic-protection-anode-calculator.html
+- Open CC-BY-4.0 Alloy & Anode Datasets: https://www.cathprocp.com/data/cathodic-protection-open-engineering-datasets.html
+- Source Repository: https://github.com/dongdongddd2/cathpro-cp-calculators
+
+## Features
+1. `required_anode_mass_kg`: DNV-RP-B401 / NACE SP0169 total net sacrificial anode mass from mean current demand, design life, electrochemical capacity (`Ah/kg`), and utilization factor (`u`).
+2. `dwight_vertical_anode_resistance_ohm`: H.B. Dwight single vertical cylindrical anode-to-earth resistance.
+3. `multi_anode_groundbed_resistance_ohm`: Sunde parallel groundbed resistance with mutual interference crowding factor.
+4. `dc_cable_voltage_drop_v`: Copper conductor DC loop resistance and voltage drop with temperature compensation.
+5. `shunt_current_a`: Field test-station calibrated shunt current conversion from millivolt drop.
+6. Built-in reference alloy constants (`ALLOY_LIBRARY`) including DNV-RP-B401 `HYAL` Al-Zn-In seawater/mud design capacities (alloy material certified under DNV Type Approval Certificate `TAS0000505`), `ASTM B418 Type II` zinc ribbon (`740 Ah/kg`), `ASTM B418 Type I` marine zinc (`780 Ah/kg`), and `ASTM B843 M1C` high-potential magnesium (`1,100 Ah/kg` at 50% efficiency).
+
+## Quick Start
+```python
+from cathpro_cp import (
+    ALLOY_LIBRARY,
+    required_anode_mass_kg,
+    dwight_vertical_anode_resistance_ohm,
+    dc_cable_voltage_drop_v,
+)
+
+hyal = ALLOY_LIBRARY["HYAL_SEAWATER_DNV"]
+mass_kg = required_anode_mass_kg(
+    mean_current_a=4.5,
+    design_life_years=25.0,
+    capacity_ah_per_kg=hyal["capacity_ah_per_kg"],
+    utilization_factor=0.90,
+)
+print(f"Required net HYAL alloy mass: {mass_kg:.1f} kg")
+```
+
+Run the Python unit tests:
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+---
+
+## Node.js anode sizing (`sizing.js`)
 
 Estimate the active alloy mass for a marine structure or compare current output and capacity for a buried magnesium anode. Run the calculations locally with Node.js or use the [CathPro calculator](https://www.cathprocp.com/tools/cathodic-protection-anode-calculator.html). The calculations require no external packages.
 
-## Buried anodes
+### Buried anodes
 
 For one isolated, slender, vertical package, the Dwight approximation gives the resistance to remote earth in uniform soil.
 
@@ -25,7 +69,7 @@ console.log(soil({
 
 This example gives 16.69 Ω and 53.9 mA per anode. A 0.54 A demand requires 11 units for current output and 14 for capacity. The larger count governs the estimate. Check lead and connection losses, mutual resistance, coating deterioration, spacing and potential distribution separately.
 
-## Marine anodes
+### Marine anodes
 
 Use a mean current density that already accounts for the coating and the exposure period. Only active alloy contributes to capacity. Exclude steel inserts, leads and packaging.
 
@@ -49,7 +93,7 @@ The example requires 1,587.11 kg of active alloy, or 100 units by mass. Check in
 
 Run `node test.js` to check the examples, unit conversions, rounding and invalid inputs.
 
-## Related tools
+### Related tools
 
 - [Prepackaged magnesium anode dimensions](https://www.cathprocp.com/prepackaged-magnesium-anodes.html)
 - [20GP shipping weight and pallet calculator](https://www.cathprocp.com/tools/anode-weight-container-calculator.html)
