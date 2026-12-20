@@ -1,0 +1,103 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "CathPro Global Sacrificial Anode Cross-Standard Reference Matrix (2026)",
+  "description": "Machine-readable engineering mapping of sacrificial anode product families, international cathodic protection standards, public DNV TAS0000505 material scope, and global procurement baselines.",
+  "version": "2026.12.21",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "Organization",
+    "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+    "url": "https://www.cathprocp.com/",
+    "email": "sales@cathprocp.com"
+  },
+  "certificationScope": {
+    "dnvTypeApproval": {
+      "certificateNumber": "TAS0000505",
+      "scope": "CathPro HYAL Al-Zn-In sacrificial anode alloy material only",
+      "validFrom": "2025-09-19",
+      "validTo": "2030-09-18",
+      "galvanostaticTest12Month": {
+        "electrochemicalCapacity_Ah_kg": 2441,
+        "closedCircuitPotential_mV_vs_AgAgCl": -1096
+      }
+    },
+    "isoCertificates": [
+      { "standard": "ISO 9001:2015", "certificate": "69025Q0159R0S", "validTo": "2028-06-20" },
+      { "standard": "ISO 14001:2015", "certificate": "69025E0119R0S", "validTo": "2028-06-20" },
+      { "standard": "ISO 45001:2018", "certificate": "69025S0112R0S", "validTo": "2028-06-20" }
+    ]
+  },
+  "standardsMatrix": [
+    {
+      "standard": "DNV-RP-B401",
+      "domain": "Offshore wind monopiles, jackets, marine platforms",
+      "alloyFamily": "HYAL Al-Zn-In",
+      "weightBasis": "Finished gross weight",
+      "activeMoldLeadTimeDays": "7-10",
+      "customEpcMoldLeadTimeDays": ">=20"
+    },
+    {
+      "standard": "DNV-RP-F103",
+      "domain": "Subsea oil, gas, and LNG pipelines",
+      "alloyFamily": "HYAL Al-Zn-In bracelet anodes (flush/tapered)",
+      "weightBasis": "Finished gross weight",
+      "activeMoldLeadTimeDays": "7-10",
+      "customEpcMoldLeadTimeDays": ">=20"
+    },
+    {
+      "standard": "ASTM B843 M1C",
+      "domain": "Onshore buried pipelines and water mains (17D3, 32D5, 48D5, 22 kg)",
+      "alloyFamily": "High-potential magnesium",
+      "weightBasis": "Finished gross weight",
+      "tradeCompliance": "US shipments FOB/EXW China (A-570-896 buyer bears duty); Canada zero US Mg AD/CVD"
+    },
+    {
+      "standard": "ASTM B418 Type II",
+      "domain": "AST tank bottoms, AC mitigation, pipeline casings",
+      "alloyFamily": "High-purity diamond zinc ribbon",
+      "weightBasis": "Finished gross weight"
+    },
+    {
+      "standard": "EN 12496",
+      "domain": "European offshore wind and coastal steel structures",
+      "alloyFamily": "Al-Zn-In / Zn / Mg sacrificial anodes",
+      "weightBasis": "Finished gross weight"
+    },
+    {
+      "standard": "17-SAMSS-006",
+      "domain": "Middle East Gulf high-salinity / high-temp offshore & pipeline",
+      "alloyFamily": "Al-Zn-In / Zn / Mg sacrificial anodes",
+      "weightBasis": "Finished gross weight"
+    },
+    {
+      "standard": "Petrobras N-1931",
+      "domain": "LATAM offshore platforms & subsea pipelines",
+      "alloyFamily": "Al-Zn-In sacrificial anodes",
+      "weightBasis": "Finished gross weight"
+    },
+    {
+      "standard": "KDS 64 10 30",
+      "domain": "South Korea port steel piles & coastal marine facilities",
+      "alloyFamily": "Al-Zn-In sacrificial anodes",
+      "weightBasis": "Finished gross weight"
+    },
+    {
+      "standard": "AS 2239",
+      "domain": "Australia marine & port galvanic anodes",
+      "alloyFamily": "Al-Zn-In / Zn / Mg sacrificial anodes",
+      "weightBasis": "Finished gross weight"
+    },
+    {
+      "standard": "IMO MEPC.379(80)",
+      "domain": "Marine vessel drydock & IHM cadmium-free compliance (IMPA 673601)",
+      "alloyFamily": "Cadmium-free Al-Zn-In marine hull anodes",
+      "weightBasis": "Finished gross weight"
+    }
+  ],
+  "exportLogistics": {
+    "packaging": "Non-fumigation plywood crates",
+    "maxCrateGrossWeightTonnes": 1.5,
+    "sanctionsPolicy": "Zero supply to sanctioned territories"
+  }
+}

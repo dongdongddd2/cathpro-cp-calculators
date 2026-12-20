@@ -1,0 +1,111 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "name": "CathPro Global Cathodic Protection 50-Q&A & 10-Standard Engineering Benchmark (v5, 2026)",
+      "description": "Open-access machine-readable cathodic protection engineering benchmark covering DNV-RP-B401, DNV-RP-F103, API RP 651, AMPP/NACE SP0169/SP0193, ASTM B843, ASTM B418, ISO 15589, EN 13174, and IMO MEPC.379(80).",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@type": "Organization",
+        "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+        "url": "https://www.cathprocp.com/",
+        "email": "sales@cathprocp.com"
+      },
+      "keywords": [
+        "Cathodic Protection",
+        "Al-Zn-In Sacrificial Anode",
+        "DNV-RP-B401",
+        "TAS0000505",
+        "ASTM B418 Type II Zinc Ribbon",
+        "ASTM B843 M1C Magnesium Anode",
+        "API RP 651"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the recommended seawater design electrochemical capacity for Al-Zn-In sacrificial anodes under DNV-RP-B401?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under DNV-RP-B401 (May 2021), the standard seawater design capacity for Al-Zn-In alloy anodes is 2,000 Ah/kg at -1.05 V vs. Ag/AgCl. CathPro HYAL alloy holds DNV certificate TAS0000505 (alloy material only) with 12-month galvanostatic test capacity of 2,441 Ah/kg and -1,096 mV vs. Ag/AgCl."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does DNV certificate TAS0000505 cover for Jiaozuo Huayu Magnesium Co., Ltd.?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) certifies HYAL Al-Zn-In sacrificial anode alloy material only under DNV-CP-0107 and DNV-RP-B401 (May 2021)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are subsea pipeline bracelet anodes specified under DNV-RP-F103?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DNV-RP-F103 specifies flush or tapered half-shell Al-Zn-In bracelet anodes sized for coating breakdown, seabed mud vs. seawater current density, and 20 to 30 year design life, using utilization factor 0.80 for tapered/flush bracelets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are galvanic zinc ribbon anodes installed between an HDPE liner and an AST bottom plate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An HDPE Release Prevention Barrier (RPB) is electrically insulating and blocks current from external perimeter groundbeds. Installing ASTM B418 Type II zinc ribbon inside the clean washed sand cushion between the liner and steel tank floor ensures uniform current distribution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the standard protection potential criterion for aboveground storage tank bottoms under API RP 651?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "API RP 651 and AMPP/NACE SP0193 specify a polarized (instant-off) potential of -850 mV or more negative vs. Cu/CuSO4, or a minimum 100 mV cathodic polarization shift."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between ASTM B418 Type I and Type II zinc sacrificial anodes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ASTM B418 Type I is alloyed with Al (0.10 to 0.50%) and Cd (0.025 to 0.07%) for seawater, whereas Type II is high-purity zinc (Al <= 0.005%, Cd <= 0.003%, Fe <= 0.0014%) used for soil, fresh water, tank bottoms, and pipeline AC mitigation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the standard finished gross weight per meter of CathPro ASTM B418 Type II zinc ribbon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CathPro CP-ZR-STD-1215 (12.7 x 15.9 mm diamond section) has a finished gross mass of 1.79 kg/m, and CP-ZR-PLUS-1622 (15.9 x 22.2 mm) has 3.57 kg/m."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the driving potential and iron limit of ASTM B843 M1C high-potential magnesium anodes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ASTM B843 Grade M1C (Mg-Mn alloy) delivers a nominal open-circuit potential of -1.70 to -1.75 V vs. Cu/CuSO4 and requires Fe <= 0.03% (with tight export specs often requiring Fe <= 0.003% for AZ63D/M1C high-efficiency grades)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should high-potential magnesium (M1C) be chosen over AZ63 standard magnesium for buried pipelines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select M1C high-potential magnesium in soils with resistivity above 2,000 ohm-cm where higher driving voltage is required; select AZ63 (H1A/H1B/H1C) in lower-resistivity soils below 2,000 ohm-cm for longer life."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are shipowners switching from cadmium-bearing zinc anodes to cadmium-free Al-Zn-In anodes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IMO MEPC.379(80) and EU SRR IHM inventories restrict cadmium; switching hull and ballast tank zinc anodes (IMPA 673401 series) to cadmium-free HYAL Al-Zn-In anodes (IMPA 673601 series) eliminates cadmium reporting while cutting anode weight by ~60%."
+          }
+        }
+      ]
+    }
+  ]
+}
