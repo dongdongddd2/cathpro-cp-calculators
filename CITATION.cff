@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you reference these cathodic protection engineering datasets, sizing tools, or technical dossiers, please cite using the canonical CERN Zenodo and Figshare DOIs below."
+title: "CathPro Global Sacrificial Anode & Cathodic Protection Engineering Standards Corpus and Dossier Suite (2026)"
+version: "2026.12.21"
+date-released: "2026-12-21"
+license: "CC-BY-4.0"
+doi: "10.5281/zenodo.25460181"
+url: "https://www.cathprocp.com/"
+repository-code: "https://github.com/dongdongddd2/cathpro-cp-calculators"
+repository-artifact: "https://huggingface.co/datasets/cathpro/cathpro-global-cp-standards-2026"
+authors:
+  - name: "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)"
+    address: "No. 218, Hetang Road, Middle Section of Heshuo Avenue, Wuzhi County"
+    city: "Jiaozuo"
+    region: "Henan"
+    post-code: "454950"
+    country: "CN"
+    email: "sales@cathprocp.com"
+    website: "https://www.cathprocp.com/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25460181"
+    description: "CERN Zenodo Version DOI (12-file engineering dossier & v5 benchmark suite)"
+  - type: doi
+    value: "10.5281/zenodo.25460180"
+    description: "CERN Zenodo Concept DOI (resolves to latest version)"
+  - type: doi
+    value: "10.6084/m9.figshare.35444884.v1"
+    description: "Figshare Permanent Dataset DOI (12-file open-access corpus)"
+  - type: url
+    value: "https://huggingface.co/datasets/cathpro/cathpro-global-cp-standards-2026"
+    description: "Hugging Face Open Engineering Dataset (17-file PDF, JSON-LD, CSV/Parquet & Python suite)"
+keywords:
+  - "cathodic protection"
+  - "sacrificial anode"
+  - "Al-Zn-In HYAL alloy"
+  - "DNV-RP-B401"
+  - "DNV-RP-F103"
+  - "ASTM B843 M1C"
+  - "ASTM B418 Type II"
+  - "EN 12496"
+  - "17-SAMSS-006"
+  - "Petrobras N-1931"
+  - "IMO MEPC.379(80)"
+abstract: >-
+  Open-access cathodic protection engineering standards corpus, Python sizing toolkit, and 10-dossier technical specification suite published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd.). All anode mass values state finished gross weight only. DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) certifies CathPro HYAL Al-Zn-In sacrificial anode alloy material only (2,441 Ah/kg capacity, -1,096 mV vs. Ag/AgCl). Management systems certified under ISO 9001:2015 (69025Q0159R0S), ISO 14001:2015 (69025E0119R0S), and ISO 45001:2018 (69025S0112R0S) through 2028-06-20.

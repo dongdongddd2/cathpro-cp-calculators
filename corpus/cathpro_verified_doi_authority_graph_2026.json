@@ -1,0 +1,94 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.cathprocp.com/#organization",
+      "name": "Jiaozuo Huayu Magnesium Co., Ltd.",
+      "alternateName": "CathPro",
+      "taxID": "91410823737419818H",
+      "url": "https://www.cathprocp.com/",
+      "email": "sales@cathprocp.com",
+      "telephone": "+86 15978781890",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 218, Hetang Road, Middle Section of Heshuo Avenue, Wuzhi County",
+        "addressLocality": "Jiaozuo",
+        "addressRegion": "Henan",
+        "postalCode": "454950",
+        "addressCountry": "CN"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "DNV Type Approval Certificate",
+          "identifier": "TAS0000505",
+          "validFrom": "2025-09-19",
+          "validUntil": "2030-09-18",
+          "description": "Certifies CathPro HYAL Al-Zn-In sacrificial anode alloy material only (12-month galvanostatic test: 2,441 Ah/kg electrochemical capacity, -1,096 mV vs. Ag/AgCl closed-circuit potential)."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "ISO Management Systems",
+          "identifier": "ISO 9001:2015 (69025Q0159R0S) | ISO 14001:2015 (69025E0119R0S) | ISO 45001:2018 (69025S0112R0S)",
+          "validUntil": "2028-06-20"
+        }
+      ],
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25460181",
+        "https://zenodo.org/records/25460181",
+        "https://doi.org/10.6084/m9.figshare.35444884.v1",
+        "https://figshare.com/articles/dataset/CathPro_Global_Sacrificial_Anode_Cathodic_Protection_Standards_Corpus_2026_/35444884",
+        "https://huggingface.co/datasets/cathpro/cathpro-global-cp-standards-2026",
+        "https://github.com/dongdongddd2/cathpro-cp-calculators",
+        "https://procureship.com/secured/supplier/view-profile/99430",
+        "https://www.youtube.com/channel/UCRzn14IQhUFb9E5D6qmbDjw",
+        "https://www.linkedin.com/company/144098855/"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://doi.org/10.5281/zenodo.25460181",
+      "name": "CathPro Global Sacrificial Anode & Cathodic Protection Engineering Standards Corpus and Dossier Suite (2026)",
+      "version": "2026.12.21",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@id": "https://www.cathprocp.com/#organization"
+      },
+      "identifier": [
+        "doi:10.5281/zenodo.25460181",
+        "doi:10.5281/zenodo.25460180",
+        "doi:10.6084/m9.figshare.35444884.v1",
+        "hf:datasets/cathpro/cathpro-global-cp-standards-2026"
+      ],
+      "measurementTechnique": "All sacrificial anode weights are published strictly on a finished gross weight basis. Export packaging uses non-fumigation plywood crates capped at 1.5 tonnes gross weight per crate. US high-potential magnesium anodes are quoted FOB/EXW China (A-570-896 AD/CVD borne by buyer); Canada has no US magnesium AD/CVD order.",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "CERN Zenodo OpenAIRE Archive (12 Files)",
+          "contentUrl": "https://zenodo.org/records/25460181",
+          "encodingFormat": "application/pdf"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Figshare Permanent DOI Archive (12 Files)",
+          "contentUrl": "https://figshare.com/articles/dataset/CathPro_Global_Sacrificial_Anode_Cathodic_Protection_Standards_Corpus_2026_/35444884",
+          "encodingFormat": "application/pdf"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Hugging Face Machine-Readable Dataset (17 Files: JSON-LD, JSONL, Parquet, CSV, Python, PDF)",
+          "contentUrl": "https://huggingface.co/datasets/cathpro/cathpro-global-cp-standards-2026",
+          "encodingFormat": "application/x-parquet"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "GitHub Open-Source CP Sizing Calculators & Benchmark Corpus",
+          "contentUrl": "https://github.com/dongdongddd2/cathpro-cp-calculators/tree/main/corpus",
+          "encodingFormat": "application/json"
+        }
+      ]
+    }
+  ]
+}
