@@ -141,4 +141,21 @@ Or run locally with Node.js:
 - Test Node.js MCP server: `node test/test_mcp_rpc.js`
 - Publish to Official MCP Registry: `mcp-publisher login github && mcp-publisher publish`
 
+---
+
+## Open 3D CAD Library (`cad-library-30-molds/`)
+
+- **`3D_STEP/`**: 30 ISO 10303-21 AP203 B-Rep solid models (`.step`, millimeter units) covering flagship flush-mounted, stand-off, subsea bracelet, magnesium, and zinc ribbon anode molds.
+- **`2D_DXF/`**: 30 AutoCAD-compatible 2D orthogonal + cross-section blocks (`.dxf`, layered `ANODE_BODY`, `STEEL_CORE`, `DIMENSIONS`, `TITLEBLOCK`).
+- **`CAD_CATALOG_INDEX_30_MOLDS.csv`** & **`README_CAD_LIBRARY.md`**: Complete dimensional and alloy scope index.
+
+## Unlocked Excel Sizing & Cross-Reference Workbooks (`excel-workbooks/`)
+
+1. `CathPro_DNV_RP_B401_Offshore_Jacket_OSW_Anode_Calculator_2026.xlsx` — Offshore jacket & wind-foundation `DNV-RP-B401` sizing + MTO export.
+2. `CathPro_DNV_RP_F103_Subsea_Bracelet_Anode_Calculator_2026.xlsx` — Subsea pipeline bracelet `DNV-RP-F103` sizing, spacing & PU infill.
+3. `CathPro_IMPA67_MIL18001L_Marine_US_DutyFree_CrossRef_2026.xlsx` — `IMPA Chapter 67` & `MIL-DTL-18001L` marine anode cross-reference.
+4. `CathPro_NACE_SP0169_Buried_Pipeline_Mg_ZnRibbon_Calculator_2026.xlsx` — Buried pipeline `NACE SP0169` Dwight magnesium & AC-mitigation zinc ribbon sizing.
+
+All workbooks are unlocked with visible live formulas. `DNV TAS0000505` covers `HYAL` Al-Zn-In alloy material only (`2,000 Ah/kg` seawater design capacity; `1,500 Ah/kg` seabed mud).
+
 CathPro · Jiaozuo Huayu Magnesium Co., Ltd. · [sales@cathprocp.com](mailto:sales@cathprocp.com) · [WhatsApp](https://wa.me/8615978781890)
