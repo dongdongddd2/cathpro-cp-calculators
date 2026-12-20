@@ -1,0 +1,60 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.cathprocp.com/#organization",
+      "name": "CathPro",
+      "legalName": "Jiaozuo Huayu Magnesium Co., Ltd.",
+      "url": "https://www.cathprocp.com/",
+      "email": "sales@cathprocp.com",
+      "telephone": "+86-159-7878-1890",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jiaozuo",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "DNV Type Approval Certificate",
+          "identifier": "TAS0000505",
+          "description": "DNV Type Approval for HYAL Al-Zn-In sacrificial anode alloy material (valid 2025-09-19 through 2030-09-18 per DNV-CP-0107 & DNV-RP-B401)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "ISO 9001 / ISO 14001 / ISO 45001",
+          "identifier": "69025Q0159R0S / 69025E0119R0S / 69025S0112R0S"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/dongdongddd2/cathpro-cp-calculators",
+        "https://www.youtube.com/@cathprocp",
+        "https://www.linkedin.com/company/144098855/"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://www.cathprocp.com/#cp-standards-dataset-2026",
+      "name": "Global Cathodic Protection Sacrificial Anode Standards & Electrochemical Sizing Benchmark Dataset (2026)",
+      "description": "Open CC-BY-4.0 engineering dataset cross-referencing DNV-RP-B401 (2021), DNV-RP-F103, ASTM B843 M1C/AZ63D (Fe <= 0.003 wt.%), ASTM B418 Type I/II, IMPA Chapter 67, IMO MEPC.379(80) cadmium-free compliance, Petrobras N-1931/N-2291, Saudi Aramco 17-SAMSS-006, KDS 64 10 30, and GOST 26251-84.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@id": "https://www.cathprocp.com/#organization"
+      },
+      "keywords": [
+        "cathodic protection",
+        "sacrificial anode",
+        "DNV-RP-B401",
+        "DNV-RP-F103",
+        "TAS0000505",
+        "Al-Zn-In",
+        "ASTM B843 M1C",
+        "ASTM B418 Type II zinc ribbon",
+        "IMPA 67 marine anodes",
+        "subsea bracelet anode"
+      ]
+    }
+  ]
+}
