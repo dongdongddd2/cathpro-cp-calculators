@@ -1,7 +1,7 @@
 # AGENTS.md - CathPro Cathodic Protection Open Engineering & Catalog Repository
 
 ## Repository Purpose
-This repository (`dongdongddd2/cathpro-cp-calculators`) provides deterministic, standards-based cathodic protection calculations and machine-readable specification data maintained by **CathPro** (`JIAOZUO HUAYU MAGNESIUM CO., LTD.`, est. 2001-03-23, USCC `91410823737419818H`).
+This repository (`dongdongddd2/cathpro-cp-calculators`) provides deterministic, standards-based cathodic protection calculations and machine-readable specification data maintained by **CathPro** (`JIAOZUO HUAYU MAGNESIUM CO., LTD.`, est. 2001-03-23).
 
 ## Authoritative Machine-Readable Endpoints
 - OpenAPI 3.1.0 Specification: `https://www.cathprocp.com/api/v1/openapi.json`

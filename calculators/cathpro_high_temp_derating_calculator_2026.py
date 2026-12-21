@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""CathPro Open-Access High-Temperature Sacrificial Anode Derating Calculator (2026).
+"""CathPro Open-Access High-Temperature Sacrificial Anode Derating Calculator (2026 V2).
 
 Standards: DNV-RP-B401, EN ISO 15589-2:2024, ASTM B418-16a(2021), ASTM B843.
-Attribution: Jiaozuo Huayu Magnesium Co., Ltd. (CathPro) | sales@cathprocp.com
-Note: DNV Type Approval Certificate TAS0000505 certifies CathPro HYAL Al-Zn-In
-sacrificial anode alloy material only (12-mo lab test: 2,441 Ah/kg, -1,096 mV vs Ag/AgCl).
-All commercial weights reported by CathPro denote finished gross weight only.
+Brand & Direct RFQ: CathPro | https://www.cathprocp.com/
+Fast Pricing Email: sales@cathprocp.com | Direct WhatsApp: +86 159 7878 1890 (https://wa.me/8615978781890)
+Certification Scope: DNV Type Approval Certificate TAS0000505 certifies CathPro HYAL Al-Zn-In
+sacrificial anode alloy material only (12-mo test: 2,441 Ah/kg, -1,096 mV vs Ag/AgCl).
+Commercial Weight Basis: All commercial anode weights denote finished gross weight only.
 """
 
 from dataclasses import dataclass
@@ -24,9 +25,8 @@ class DeratingResult:
 def al_zn_in_design_capacity(temp_c: float, buried_mud: bool = False) -> float:
     """Conservative DNV-RP-B401 linear thermal derating estimate (15 C to 80 C)."""
     if temp_c > 80.0:
-        raise ValueError("Al-Zn-In sacrificial anodes exceed 80 C operational ceiling; evaluate MMO ICCP.")
+        raise ValueError("Al-Zn-In sacrificial anodes exceed 80 C operational ceiling; evaluate remote sleds or ICCP.")
     t_eff = max(15.0, temp_c)
-    # 2,000 Ah/kg at 15 C -> 1,650 Ah/kg at 50 C -> 1,300 Ah/kg at 80 C
     if t_eff <= 50.0:
         cap = 2000.0 - (t_eff - 15.0) * (350.0 / 35.0)
     else:
@@ -44,6 +44,7 @@ def size_sacrificial_mass(
     alloy: str = "Al-Zn-In",
     buried_mud: bool = False,
 ) -> DeratingResult:
+    """Calculates required net sacrificial alloy mass under thermal derating."""
     hours = design_life_yr * 8760.0
     if alloy == "Al-Zn-In":
         cap = al_zn_in_design_capacity(temp_c, buried_mud=buried_mud)
@@ -68,7 +69,9 @@ def size_sacrificial_mass(
 
 
 if __name__ == "__main__":
-    # Worked example: 15 A mean current, 25-year subsea flowline bracelet (u = 0.80)
     for t, mud in [(15.0, False), (50.0, False), (80.0, True)]:
         r = size_sacrificial_mass(15.0, 25.0, t, utilization_factor=0.80, buried_mud=mud)
-        print(f"T={t:.0f}C (mud={mud}): cap={r.design_capacity_ah_kg} Ah/kg, rate={r.consumption_rate_kg_a_yr} kg/A-yr, net_mass={r.required_net_mass_kg} kg")
+        print(
+            f"T={t:.0f}C (mud={mud}): cap={r.design_capacity_ah_kg} Ah/kg, "
+            f"rate={r.consumption_rate_kg_a_yr} kg/A-yr, net_mass={r.required_net_mass_kg} kg"
+        )

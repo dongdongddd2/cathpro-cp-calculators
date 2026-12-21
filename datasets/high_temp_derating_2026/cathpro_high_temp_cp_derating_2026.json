@@ -2,26 +2,33 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "High-Temperature Subsea & Buried Pipeline Sacrificial Anode Thermal Derating Monograph (DNV-RP-B401 / EN ISO 15589-2 / ASTM B418 / ASTM B843)",
-  "version": "2026.12.21",
+  "version": "2026.12.21-v2-clean",
   "datePublished": "2026-12-21",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "author": {
     "@type": "Organization",
-    "name": "Jiaozuo Huayu Magnesium Co., Ltd.",
-    "alternateName": "CathPro",
-    "taxID": "91410823737419818H",
+    "name": "CathPro",
     "url": "https://www.cathprocp.com/",
-    "email": "sales@cathprocp.com"
+    "email": "sales@cathprocp.com",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "sales@cathprocp.com",
+        "telephone": "+86-159-7878-1890",
+        "url": "https://wa.me/8615978781890"
+      }
+    ]
   },
   "about": [
     "DNV-RP-B401 Elevated-Temperature Al-Zn-In Capacity Derating (15 C to 80 C)",
     "EN ISO 15589-2:2024 Offshore Pipeline Cathodic Protection Design",
     "ASTM B418 Type I & Type II Zinc 50 C Intergranular Corrosion & Potential Reversal Limit",
     "ASTM B843 M1C High-Potential Magnesium Anode Soil Selection",
-    "DNV Type Approval Certificate TAS0000505 (CathPro HYAL Al-Zn-In alloy material only: 2,441 Ah/kg, -1,096 mV vs Ag/AgCl)"
+    "DNV Type Approval Certificate TAS0000505 (strictly certifies CathPro HYAL Al-Zn-In alloy material only: 2,441 Ah/kg, -1,096 mV vs Ag/AgCl)"
   ],
   "identifier": [
-    "CP-HT-DERATE-2026-V1",
+    "CP-HT-DERATE-2026-V2",
     "doi:10.5281/zenodo.25460181",
     "doi:10.6084/m9.figshare.35444884.v1"
   ],
