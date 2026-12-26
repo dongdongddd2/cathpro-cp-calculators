@@ -102,7 +102,7 @@
       "standards": [
         "ASTM B843-18(2025) Grade M1C",
         "ASTM G97-18(2022)",
-        "GB/T 17731"
+        "ISO 15589-1"
       ],
       "design_parameters": {
         "soil_design_capacity_ah_per_kg_at_50pct_eff": 1100.0,
@@ -3464,8 +3464,8 @@
     {
       "sku": "HY-MG-S22-01",
       "product_family": "22 kg Heavy Trapezoid Pipeline Magnesium Sacrificial Anode",
-      "alloy_system": "GB/T 17731 / ASTM B843 M1C or AZ63B Cast Magnesium",
-      "governing_standard": "GB/T 17731 / ASTM B843 / GOST 26251",
+      "alloy_system": "ASTM B843 M1C or AZ63B Cast Magnesium",
+      "governing_standard": "ASTM B843 / GOST 26251",
       "environment": "Trunk Oil, Gas & Water Transmission Pipelines",
       "dimensions_spec": "22.0 kg gross cast trapezoid ingot (9 active permanent molds in-house for high-volume export)",
       "net_mass_kg": 22.0,
@@ -3482,7 +3482,7 @@
       "sku": "MG14-009",
       "product_family": "14 kg Rod-Core Trapezoid Magnesium Sacrificial Anode",
       "alloy_system": "ASTM B843 AZ63B / M1C Cast Magnesium",
-      "governing_standard": "ASTM B843 / GB/T 17731",
+      "governing_standard": "ASTM B843 / ISO 15589-1",
       "environment": "Buried Pipelines, Tanks & Municipal Water Mains",
       "dimensions_spec": "14.0 kg gross trapezoid casting with centralized galvanized steel rod core",
       "net_mass_kg": 14.0,

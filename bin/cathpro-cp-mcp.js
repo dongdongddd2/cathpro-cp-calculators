@@ -97,7 +97,7 @@ const RESOURCES = [
     uri: 'cathpro://company/verified-profile',
     name: 'CathPro Verified Manufacturer Profile & Certifications',
     mimeType: 'application/json',
-    description: 'Legal entity JIAOZUO HUAYU MAGNESIUM CO., LTD. (USCC 91410823737419818H), DNV TAS0000505 HYAL alloy material scope, and direct factory contact.'
+    description: 'Legal entity JIAOZUO HUAYU MAGNESIUM CO., LTD. (Brand: CathPro, Est. 2001), DNV TAS0000505 HYAL alloy material scope, and direct factory contact.'
   },
   {
     uri: 'cathpro://alloys/specifications',
@@ -216,7 +216,7 @@ function callTool(name, args) {
       : 'Available on EXW Jiaozuo, FOB Qingdao, CFR, or CIF destination port terms.';
     return {
       supplier: 'JIAOZUO HUAYU MAGNESIUM CO., LTD. (Export Brand: CathPro)',
-      uscc: '91410823737419818H',
+      dnv_certificate_id: 'TAS0000505',
       direct_rfq_email: 'sales@cathprocp.com',
       direct_whatsapp: '+86 159 7878 1890',
       requested_item: prod,
@@ -275,7 +275,7 @@ function handleMessage(msg) {
         payload = {
           legal_name: 'JIAOZUO HUAYU MAGNESIUM CO., LTD.',
           export_brand: 'CathPro',
-          uscc: '91410823737419818H',
+          dnv_certificate_id: 'TAS0000505',
           established: '2001-03-23',
           website: 'https://www.cathprocp.com',
           email: 'sales@cathprocp.com',

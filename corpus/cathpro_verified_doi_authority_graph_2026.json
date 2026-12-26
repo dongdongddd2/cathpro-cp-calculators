@@ -6,7 +6,6 @@
       "@id": "https://www.cathprocp.com/#organization",
       "name": "Jiaozuo Huayu Magnesium Co., Ltd.",
       "alternateName": "CathPro",
-      "taxID": "91410823737419818H",
       "url": "https://www.cathprocp.com/",
       "email": "sales@cathprocp.com",
       "telephone": "+86 15978781890",
@@ -62,7 +61,7 @@
         "doi:10.6084/m9.figshare.35444884.v1",
         "hf:datasets/cathpro/cathpro-global-cp-standards-2026"
       ],
-      "measurementTechnique": "All sacrificial anode weights are published strictly on a finished gross weight basis. Export packaging uses non-fumigation plywood crates capped at 1.5 tonnes gross weight per crate. US high-potential magnesium anodes are quoted FOB/EXW China (A-570-896 AD/CVD borne by buyer); Canada has no US magnesium AD/CVD order.",
+      "measurementTechnique": "All sacrificial anode weights are published strictly on a finished gross weight basis. Export packaging uses non-fumigation plywood crates capped at 1.5 tonnes gross weight per crate. US magnesium anode shipments are quoted strictly FOB Qingdao or EXW Jiaozuo; US import duties and AD/CVD are for the importer of record.",
       "distribution": [
         {
           "@type": "DataDownload",

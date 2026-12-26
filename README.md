@@ -4,11 +4,24 @@ Official open-engineering repository published by **JIAOZUO HUAYU MAGNESIUM CO.,
 
 ---
 
+## 0. Direct Foundry Authority & Verification Channels (Updated Dec 2026)
+
+- **Aluminum Anode Foundry (DNV TAS0000505 Alloy Material)**: [EN](https://www.cathprocp.com/aluminum-anode-manufacturer-china.html) | [ES](https://www.cathprocp.com/es/aluminum-anode-manufacturer-china.html) | [AR](https://www.cathprocp.com/ar/aluminum-anode-manufacturer-china.html)
+- **Magnesium Anode Foundry (ASTM B843 M1C / AZ63B)**: [EN](https://www.cathprocp.com/magnesium-anode-manufacturer-china.html) | [ES](https://www.cathprocp.com/es/magnesium-anode-manufacturer-china.html) | [AR](https://www.cathprocp.com/ar/magnesium-anode-manufacturer-china.html)
+- **Zinc Ribbon Factory (ASTM B418 Type I & II)**: [Zinc Ribbon Anode Manufacturer China](https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html)
+- **DNV Official Certificate Verification (`TAS0000505`, HYAL alloy material only)**: https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505
+- **Engineering Monograph**: [DNV-RP-B401 Aluminum Anode Selection & Galvalum III Equivalency](./docs/DNV-RP-B401-Aluminum-Anode-Selection-and-Galvalum-III-Equivalency.md)
+- **YouTube Foundry Tour**: https://youtu.be/giAereflQyk | **LinkedIn**: https://www.linkedin.com/company/cathprocp
+- **Global Procurement Portals**: SupplHi ID `100418702` | ShipServ TradeNet ID `TN-325780` | GrabCAD `https://grabcad.com/dongdong.wang-2`
+- **Direct Factory RFQ**: `sales@cathprocp.com` | [WhatsApp +86 159 7878 1890](https://wa.me/8615978781890)
+
+---
+
 ## 1. Zero-Download Interactive Web Engineering Calculators (Live Browser Tools)
 
 | Engineering Standard & Scope | Interactive Browser Calculator (Zero Login / Instant BOM & RFQ) |
 | :--- | :--- |
-| **DNV-RP-B401 (2021) / GB/T 4948-2025 / DNV-RP-F103** Offshore Jacket, OSW Monopile & Subsea Bracelet Sizing | [Open Offshore & Subsea Bracelet Calculator](https://www.cathprocp.com/tools/dnv-offshore-jacket-subsea-bracelet-calculator.html) |
+| **DNV-RP-B401 (2021) / ISO 15589-2 / DNV-RP-F103** Offshore Jacket, OSW Monopile & Subsea Bracelet Sizing | [Open Offshore & Subsea Bracelet Calculator](https://www.cathprocp.com/tools/dnv-offshore-jacket-subsea-bracelet-calculator.html) |
 | **IMPA Chapter 67 (673401–673601) / MIL-DTL-18001L / IMO MEPC.379(80) IHM** Drydock MTO & Cd-Free HYAL Converter | [Open IMPA Ch.67 & IMO IHM Marine Calculator](https://www.cathprocp.com/tools/impa-67-marine-cadmium-free-anode-calculator.html) |
 | **NACE SP0169 / ISO 15589-1 / DNV-RP-B401** Sacrificial Anode Mass & Service Life | [Open Sacrificial Anode Mass & Life Calculator](https://www.cathprocp.com/tools/cathodic-protection-anode-calculator.html) |
 | **NACE SP0177 / ASTM B418 Type II** Pipeline AC Mitigation Diamond Zinc Ribbon Sizing | [Open AC Mitigation Zinc Ribbon Calculator](https://www.cathprocp.com/tools/ac-mitigation-zinc-ribbon-calculator.html) |
@@ -22,9 +35,9 @@ Official open-engineering repository published by **JIAOZUO HUAYU MAGNESIUM CO.,
 
 ## 2. Open 30-Mold 3D `.STEP` Solids & 2D `.DXF` AutoCAD Blocks (`cad-library-30-molds/`)
 
-- **Browse in GitHub**: [`cad-library-30-molds/`](./cad-library-30-molds) | [`CAD_CATALOG_INDEX_30_MOLDS.csv`](./cad-library-30-molds/CAD_CATALOG_INDEX_30_MOLDS.csv)
-- **`3D_STEP/`**: 30 ISO 10303-21 AP203 B-Rep solid models (`.step`, millimeter units) covering flagship flush-mounted, stand-off, subsea bracelet, magnesium, and zinc ribbon anode molds.
-- **`2D_DXF/`**: 30 AutoCAD-compatible 2D orthogonal + cross-section blocks (`.dxf`, layered `ANODE_BODY`, `STEEL_CORE`, `DIMENSIONS`, `TITLEBLOCK`).
+- **Browse in GitHub**: [`cad-library-30-molds/`](./cad-library-30-molds) | [`INDEX.csv`](./cad-library-30-molds/INDEX.csv)
+- **`3D_STEP/`**: 30 ISO 10303-21 STEP AP214 B-Rep solid models (`.step`, millimeter units) covering flagship flush-mounted, stand-off, subsea bracelet, magnesium, and zinc ribbon anode molds.
+- **`2D_DXF/`**: 30 AutoCAD 2010 2D orthogonal drawings (`.dxf`, millimeters, 1:1 model space, Edition 2026-12-26).
 - **Full ZIP Download**: [CathPro_30_Active_Molds_3D_STEP_2D_DXF_CAD_Library_2026.zip](https://www.cathprocp.com/downloads/CathPro_30_Active_Molds_3D_STEP_2D_DXF_CAD_Library_2026.zip)
 - **Primary Foundry Product Specifications**:
   - [HYAL Al-Zn-In Marine & Offshore Aluminum Sacrificial Anodes](https://www.cathprocp.com/aluminum-sacrificial-anodes.html) ([59-Model Size Table](https://www.cathprocp.com/aluminum-anode-specifications.html))

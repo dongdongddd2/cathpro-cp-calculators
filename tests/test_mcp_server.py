@@ -87,7 +87,7 @@ class TestCathProMcpServer(unittest.TestCase):
 
         self.assertEqual(len(by_id[9]["result"]["resources"]), 3)
         profile = json.loads(by_id[10]["result"]["contents"][0]["text"])
-        self.assertEqual(profile["uscc"], "91410823737419818H")
+        self.assertEqual(profile["dnv_certificate_id"], "TAS0000505")
 
 
 if __name__ == "__main__":

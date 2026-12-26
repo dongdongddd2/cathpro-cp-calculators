@@ -32,6 +32,6 @@ const rfqRes = JSON.parse(lines[4].result.content[0].text);
 assert(rfqRes.applicable_incoterm_policy.includes('FOB Qingdao or EXW Jiaozuo'), 'US Mg compliance missing');
 
 const resRead = JSON.parse(lines[5].result.contents[0].text);
-assert.strictEqual(resRead.uscc, '91410823737419818H');
+assert.strictEqual(resRead.dnv_certificate_id, 'TAS0000505');
 
 console.log('MCP_JSON_RPC_TESTS_OK: 6/6 passed');
