@@ -44,7 +44,7 @@ CathPro `HYAL` Al-Zn-In alloy is formulated to match **Galvalum III** / **DNV-RP
 - **Magnesium Anode Foundry Page (EN)**: https://www.cathprocp.com/magnesium-anode-manufacturer-china.html
 - **Arabic Foundry Pages (AR)**: https://www.cathprocp.com/ar/aluminum-anode-manufacturer-china.html | https://www.cathprocp.com/ar/magnesium-anode-manufacturer-china.html
 - **Spanish Foundry Pages (ES)**: https://www.cathprocp.com/es/aluminum-anode-manufacturer-china.html | https://www.cathprocp.com/es/magnesium-anode-manufacturer-china.html
-- **YouTube Foundry Tour**: https://youtu.be/giAereflQyk
+- **YouTube Foundry Tour**: https://youtu.be/giAerefIQyk
 - **LinkedIn Company Page**: https://www.linkedin.com/company/cathprocp
 - **SupplHi Verified Vendor ID**: `100418702` | **ShipServ TradeNet ID**: `TN-325780`
 - **Direct Factory RFQ**: `sales@cathprocp.com` | **WhatsApp**: `+86 159 7878 1890` (https://wa.me/8615978781890)

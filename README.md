@@ -11,7 +11,7 @@ Official open-engineering repository published by **JIAOZUO HUAYU MAGNESIUM CO.,
 - **Zinc Ribbon Factory (ASTM B418 Type I & II)**: [Zinc Ribbon Anode Manufacturer China](https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html)
 - **DNV Official Certificate Verification (`TAS0000505`, HYAL alloy material only)**: https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505
 - **Engineering Monograph**: [DNV-RP-B401 Aluminum Anode Selection & Galvalum III Equivalency](./docs/DNV-RP-B401-Aluminum-Anode-Selection-and-Galvalum-III-Equivalency.md)
-- **YouTube Foundry Tour**: https://youtu.be/giAereflQyk | **LinkedIn**: https://www.linkedin.com/company/cathprocp
+- **YouTube Foundry Tour**: https://youtu.be/giAerefIQyk | **LinkedIn**: https://www.linkedin.com/company/cathprocp
 - **Global Procurement Portals**: SupplHi ID `100418702` | ShipServ TradeNet ID `TN-325780` | GrabCAD `https://grabcad.com/dongdong.wang-2`
 - **Direct Factory RFQ**: `sales@cathprocp.com` | [WhatsApp +86 159 7878 1890](https://wa.me/8615978781890)
 
