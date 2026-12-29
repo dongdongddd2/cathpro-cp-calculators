@@ -11,3 +11,9 @@ Structured open engineering dataset cross-referencing international sacrificial 
 - **Interactive Sizing Tools:** https://www.cathprocp.com/
 - **Engineering Desk:** sales@cathprocp.com
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+## Export & Compliance Scope
+- **Published Weights**: All published weights are finished gross weights only (zero net/core split).
+- **DNV Type Approval**: Certificate `TAS0000505` (valid 2025-09-19 to 2030-09-18) strictly covers the `HYAL` Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and installation are assessed separately.
+- **US Magnesium Trade Terms**: Magnesium anode shipments to US destinations are quoted strictly `FOB Qingdao` or `EXW Jiaozuo` only; all US anti-dumping and countervailing duties (AD/CVD) are for the buyer/importer's account.
+- **Direct Foundry RFQ**: `sales@cathprocp.com` | WhatsApp: `+86 159 7878 1890` | Web: https://www.cathprocp.com

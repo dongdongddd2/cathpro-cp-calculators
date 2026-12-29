@@ -17,3 +17,9 @@
 7. `CathPro_Al_Zn_In_Offshore_Sacrificial_Anode_Zinc_Ribbon_Sizing_Monograph_2026.pdf` — Al-Zn-In & zinc ribbon sizing monograph (DNV-RP-B401 / F103).
 8. `CathPro_Export_Quality_Verification_CNAS_Calibration_Packing_Dossier_2026.pdf` — Export quality verification, CNAS calibration, EN 10204 Type 3.1 traceability, and ISPM-15 exempt non-fumigation plywood packing dossier (CP-QA-PACK-2026-V1).
 9. `cathpro_export_qa_cnas_packing_metadata_2026.json` — Schema.org `TechArticle` metadata for the 2026 Export Quality Verification & Packing Dossier.
+
+## Export & Compliance Scope
+- **Published Weights**: All published weights are finished gross weights only (zero net/core split).
+- **DNV Type Approval**: Certificate `TAS0000505` (valid 2025-09-19 to 2030-09-18) strictly covers the `HYAL` Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and installation are assessed separately.
+- **US Magnesium Trade Terms**: Magnesium anode shipments to US destinations are quoted strictly `FOB Qingdao` or `EXW Jiaozuo` only; all US anti-dumping and countervailing duties (AD/CVD) are for the buyer/importer's account.
+- **Direct Foundry RFQ**: `sales@cathprocp.com` | WhatsApp: `+86 159 7878 1890` | Web: https://www.cathprocp.com

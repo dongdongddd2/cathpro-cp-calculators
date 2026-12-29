@@ -71,3 +71,9 @@ Jiaozuo Huayu Magnesium Co., Ltd., brand CathPro
 ```
 
 Direct Factory RFQ: `sales@cathprocp.com` | WhatsApp: `+86 159 7878 1890` | Web: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+
+## Export & Compliance Scope
+- **Published Weights**: All published weights are finished gross weights only (zero net/core split).
+- **DNV Type Approval**: Certificate `TAS0000505` (valid 2025-09-19 to 2030-09-18) strictly covers the `HYAL` Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and installation are assessed separately.
+- **US Magnesium Trade Terms**: Magnesium anode shipments to US destinations are quoted strictly `FOB Qingdao` or `EXW Jiaozuo` only; all US anti-dumping and countervailing duties (AD/CVD) are for the buyer/importer's account.
+- **Direct Foundry RFQ**: `sales@cathprocp.com` | WhatsApp: `+86 159 7878 1890` | Web: https://www.cathprocp.com
