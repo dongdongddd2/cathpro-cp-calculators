@@ -175,3 +175,37 @@ Or run locally with Node.js:
 ```
 
 Verification: `node test/test_mcp_rpc.js`
+
+---
+
+## Ordering anodes from a drawing or material list
+
+Keep the drawing revision and the required quantity on each line. Include the delivery country, nearest port or yard, and the date you need the material. Mark estimates as estimates.
+
+### Is the ZHS-23 bolted or welded on your vessel?
+
+Check the yard drawing. A ZHS-23 with straps may need drilling for a bolt-on replacement. A 6 in centre distance alone does not specify the holes. Give the hole or slot dimensions, or the exposed strap length and spacing for welding. A photo with a scale helps if the part number is hard to read.
+
+List the total for each location on both sides of the vessel. Split bolt-on and weld-on quantities even if the part number is the same. Keep bolts and nuts separate.
+
+[Marine aluminium](https://www.cathprocp.com/aluminum-sacrificial-anodes.html?utm_source=github_readme&utm_medium=referral&utm_campaign=materials_rfq&utm_content=ship_al) · [Marine zinc](https://www.cathprocp.com/zinc-sacrificial-anodes.html?utm_source=github_readme&utm_medium=referral&utm_campaign=materials_rfq&utm_content=ship_zn) · [Prepare a drydock email](mailto:sales@cathprocp.com?subject=Drydock%20anodes%20%5BREPO-SHIP%5D&body=Please%20quote%20the%20following%20drydock%20items.%0D%0ALocation%2C%20material%2C%20reference%20and%20quantity%0D%0ABody%20size%2C%20mounting%20and%20hardware%0D%0AYard%2C%20country%20and%20docking%20dates)
+
+### What lead do you need on a 9D3 prepackaged magnesium anode?
+
+For a buried pipeline, keep the grade and the profile separate. A 5 ft lead is 1.524 m. If the drawing calls for 8 AWG, specify the insulation, colour and termination as well. Say whether the length starts at the connection or at the bag exit.
+
+Include the grade, casting and bag dimensions, backfill, core finish and number of sets. For a custom profile, use the drawing reference.
+
+For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. Applicable AD/CVD duties are for the importer’s account.
+
+[Prepackaged magnesium](https://www.cathprocp.com/prepackaged-magnesium-anodes.html?utm_source=github_readme&utm_medium=referral&utm_campaign=materials_rfq&utm_content=pipe) · [Prepare a pipeline email](mailto:sales@cathprocp.com?subject=Packaged%20magnesium%20%5BREPO-PIPE%5D&body=Please%20quote%20these%20prepackaged%20magnesium%20anodes.%0D%0AGrade%2C%20profile%20and%20sets%0D%0ACasting%2C%20bag%2C%20backfill%20and%20core%0D%0ACable%20and%20lead%20length%20basis%0D%0ACountry%2C%20port%20and%20required%20date)
+
+### How many coils of MMO ribbon and bare titanium conductor bar?
+
+For a tank bottom grid, list each material separately. Give the width, thickness, total length and longest continuous run. At 500 ft per coil, a 770 ft ribbon requirement takes one full coil and a 270 ft cut. Two full coils would add 230 ft. Confirm the usable coil length and whether you can accept a partial coil.
+
+List power feeds, joints and reference electrodes separately.
+
+[Tank bottom ribbon and conductor bar](https://www.cathprocp.com/mmo-titanium-ribbon-anode.html?utm_source=github_readme&utm_medium=referral&utm_campaign=materials_rfq&utm_content=tank) · [Prepare a tank grid email](mailto:sales@cathprocp.com?subject=Tank%20grid%20%5BREPO-TANK%5D&body=Please%20quote%20these%20external%20tank%20bottom%20materials.%0D%0AMMO%20ribbon%20section%20and%20length%0D%0ABare%20Ti%20section%20and%20length%0D%0ACoils%2C%20continuous%20runs%20and%20accessories%0D%0ACountry%2C%20port%20and%20required%20date)
+
+Review the draft and attach the drawing before sending. You can also send your own list to **sales@cathprocp.com** or [open WhatsApp](https://wa.me/8615978781890?text=Please%20review%20my%20material%20list.%20Ref%20REPO-LIST) at **+86 159 7878 1890**.

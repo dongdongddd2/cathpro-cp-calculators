@@ -1,7 +1,7 @@
 """Zero-dependency Model Context Protocol (MCP) server (JSON-RPC 2.0 over stdio).
 
 Provides deterministic cathodic protection engineering calculations (DNV-RP-B401,
-NACE SP0169, H.B. Dwight 1936, IEC 60228) and 180 verified CathPro anode SKUs.
+NACE SP0169, H.B. Dwight 1936, IEC 60228) and 180 CathPro enquiry references.
 """
 
 from __future__ import annotations
@@ -20,6 +20,108 @@ from .calculators import (
     required_anode_mass_kg,
 )
 
+from urllib.parse import quote
+import math
+
+_FAMILIES = {
+    "CP-AB-08IN": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html",
+    "CP-AB-12IN": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html",
+    "CP-AB-16IN": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html",
+    "CP-AB-20IN": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html",
+    "CP-AB-24IN": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html",
+    "CP-AB-32IN": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html",
+    "CP-AF-11": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html",
+    "CP-AS-291": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "CP-MMO-25X1000": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html",
+    "MMO-RIB-12.7": "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html",
+    "PKG-AZ63B-17D3": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html",
+    "ZR-STD-12.7X14.2": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+}
+
+_RFQ_DATA = Path(__file__).resolve().parent / "data" / "rfq-index.json"
+_RFQ = {item["reference"].upper(): item for item in json.loads(_RFQ_DATA.read_text(encoding="utf-8"))}
+
+
+def _reference(sku: str) -> str:
+    return {"CP-MMO-T2510EPC STANDARD": "CP-MMO-T2510",
+            "CP-MMO-T3210EPC STANDARD": "CP-MMO-T3210",
+            "CP-MMO-C1515EPC STANDARD": "CP-MMO-C1515"}.get(sku.upper(), sku.upper())
+
+
+def _request(args: Dict[str, Any]) -> Dict[str, Any]:
+    def field(key, limit):
+        value = args.get(key, "")
+        if not isinstance(value, str) or len(value) > limit:
+            raise ValueError("Check the text and length of " + key)
+        return " ".join(re.sub(r"[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]", " ", value).split())
+
+    product = field("sku_or_product", 160)
+    quantity = field("quantity", 50)
+    dest = field("destination_country", 120)
+    detail = field("project_details", 700)
+    reference = _RFQ.get(_reference(product))
+    family_only = _FAMILIES.get(product.upper())
+    context = field("application", 24) or "general"
+    prompts = {
+        "drydock": "Location, material, dimensions, fixing, separate hardware and docking date.",
+        "pipeline": "Grade, casting and bag dimensions, backfill, cable size and total or exposed lead length.",
+        "tank": "Separate coated ribbon and bare conductor. Give sections, total metres by material, coil lengths and power feeds.",
+        "general": "Drawing revision, dimensions, quantity basis and delivery date."
+    }
+    if context not in prompts:
+        raise ValueError("Use drydock, pipeline, tank or general.")
+    match = re.fullmatch(r"([0-9]{1,8}(?:\.[0-9]{1,4})?) *(pcs?|sets?|m|ft|coils?|kg|t|metres?|meters?|metric tons?)", quantity.lower())
+    if not product or not dest or not match or float(match[1]) <= 0 or ("." in match[1] and match[2].startswith(("pc", "set", "coil"))):
+        return {"status": "needs_details", "check": "Give one item, a positive quantity with units and the destination. Use whole pieces, sets or coils."}
+
+    is_mg = ("us_magnesium_terms" in reference if reference else
+             bool(re.search(r"\b(?:mg[0-9]*|magnesium|m1c|h1c|b[ -]?843|az63b?|az31b?|(?:3|5|9|12|17|20|32|40|48|60)[dsr][1-5])\b", product.lower())))
+    terms = ("For US magnesium orders only, FOB Qingdao or EXW Jiaozuo. Applicable AD/CVD duties are for the importer’s account."
+             if is_mg else "Confirm delivery terms with CathPro.")
+    url = reference["product_family_url"] if reference else "https://www.cathprocp.com/cathodic-protection-materials-packages.html"
+    if family_only:
+        url = family_only
+    elif not reference and is_mg and re.search(r"\b(?:pre[ -]?)?packaged\b|\bbagged\b", product.lower()) and not re.search(r"\bbare\b|\bunpackaged\b", product.lower()):
+        url = "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    prompt = prompts[context]
+    if reference:
+        if context == "general":
+            prompt = reference["check_before_quote"] + " Give the delivery date."
+        elif context == "pipeline" and reference["family"] == "Magnesium anode":
+            prompt = reference["check_before_quote"] + " Specify the buried pipeline service."
+        elif (context, reference["family"]) not in (("drydock", "Marine or equipment anode"), ("pipeline", "Prepackaged magnesium anode"), ("tank", "MMO-coated titanium ribbon")):
+            prompt += " Confirm that the reference applies to this service. " + reference["check_before_quote"]
+        if reference["status"].startswith("Confirm against"):
+            prompt += " Verify the drawing revision. Do not assume interchangeability."
+    elif family_only:
+        prompt += " Example code only. Confirm by drawing. No exact catalogue entry or substitution is assumed."
+    elif not is_mg:
+        prompt += " Confirm the product family. If this is magnesium for the US, check US magnesium terms before quoting."
+    unit = reference["reference_unit"] if reference else "confirm"
+    if unit != "confirm" and match[2] not in (unit, unit.rstrip("s")) and not (unit == "m" and match[2] in ("metre","metres","meter","meters")):
+        prompt += " Confirm the requested unit against the catalogue unit (" + unit + "). Keep the buyer’s quantity unchanged."
+    message = "\n".join(x for x in [
+        "Please review this material request. Ref MCP-PY-" + context.upper(),
+        product + " • " + quantity, "Destination • " + dest, detail,
+        terms if is_mg else "",
+        "Please confirm the specification, price and lead time."
+    ] if x)
+    out = {"supplier": "JIAOZUO HUAYU MAGNESIUM CO., LTD. (CathPro)",
+           "status": "draft_for_buyer_review", "requested_item": product, "requested_quantity": quantity,
+           "destination": dest, "reference_found": bool(reference), "check_before_quote": prompt,
+           "product_family_url": url, "applicable_incoterm_policy": terms,
+           "dnv_certificate_note": "DNV Type Approval Certificate TAS0000505 certifies CathPro HYAL Al-Zn-In sacrificial anode alloy material ONLY (valid 2025-09-19 to 2030-09-18).",
+           "direct_rfq_email": "sales@cathprocp.com", "direct_whatsapp": "+86 159 7878 1890",
+           "draft": message, "action": "Review and send only if you wish. No message was sent."}
+    if args.get("include_links") is True:
+        email = "mailto:sales@cathprocp.com?subject=CathPro%20RFQ%20MCP-PY&body=" + quote(message.replace("\n", "\r\n"), safe="")
+        chat = "https://wa.me/8615978781890?text=" + quote(message, safe="")
+        if max(len(email), len(chat)) <= 1900:
+            out.update(email_draft=email, whatsapp_draft=chat)
+    return out
+
+
+
 SERVER_INFO = {
     "name": "cathpro-cp-mcp",
     "version": __version__,
@@ -29,7 +131,7 @@ TOOLS: List[Dict[str, Any]] = [
     {
         "name": "search_cathpro_anodes",
         "description": (
-            "Search 180 verified CathPro sacrificial & ICCP anode SKUs "
+            "Search 180 CathPro enquiry references "
             "(HYAL Al-Zn-In, ASTM B843 Mg, ASTM B418 Type I/II Zn & Zinc Ribbon, "
             "MMO Tubular/Linear/Ribbon, Reference Electrodes, SS316L Test Stations) "
             "by keyword, environment, or standard."
@@ -55,8 +157,7 @@ TOOLS: List[Dict[str, Any]] = [
     {
         "name": "size_sacrificial_anode_dnv_nace",
         "description": (
-            "Calculate required net sacrificial anode alloy mass (kg) per "
-            "DNV-RP-B401 / NACE SP0169, and return matching CathPro factory models."
+            "Estimate the sacrificial alloy mass in kg for the stated environment, current, life and utilization. Review design inputs separately. No model or order quantity is selected."
         ),
         "inputSchema": {
             "type": "object",
@@ -122,14 +223,15 @@ TOOLS: List[Dict[str, Any]] = [
     {
         "name": "generate_cathpro_rfq_package",
         "description": (
-            "Generate a complete direct-factory RFQ specification summary with verified "
-            "compliance rules (DNV TAS0000505 HYAL alloy material scope, US magnesium "
-            "FOB Qingdao / EXW rule) and direct factory contact."
+            "Prepare a buyer-reviewed request for one item. Keep customer quantities and units. Include draft links only when the buyer asks. This tool never sends a message."
         ),
         "inputSchema": {
             "type": "object",
             "required": ["sku_or_product", "quantity", "destination_country"],
             "properties": {
+                "application": {"type": "string", "enum": ["drydock", "pipeline", "tank", "general"]},
+                "project_details": {"type": "string", "maxLength": 700, "description": "Buyer-supplied dimensions, fixing, cable or coil requirements. Omit confidential information."},
+                "include_links": {"type": "boolean", "description": "Include optional draft links on explicit request. Off by default."},
                 "sku_or_product": {"type": "string", "description": "Requested CathPro SKU or product type"},
                 "quantity": {"type": "string", "description": "Order quantity (pcs, coils, meters, or metric tons)"},
                 "destination_country": {"type": "string", "description": 'Destination country or port (e.g. "United States", "UAE", "Singapore", "Mexico")'},
@@ -180,6 +282,10 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
         raw_limit = int(args.get("limit") or 8)
         limit = min(max(raw_limit, 1), 30)
         tokens = query.split() if query else []
+        exact = _reference(query)
+        exact_only = exact in _RFQ
+        references_in_text = {_reference(word.strip("(),:;")) for word in tokens} & _RFQ.keys()
+        fallback = _FAMILIES.get(query.upper())
         matches = []
         for item in db.get("skus", []):
             hay = " ".join(
@@ -194,11 +300,17 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
                     "application",
                 )
             ).lower()
-            if all(tok in hay for tok in tokens) and (not env or env in hay):
-                matches.append(item)
+            query_ok = (_reference(item["sku"]) == exact if exact_only else
+                        all(tok in hay for tok in tokens))
+            if not exact_only and references_in_text:
+                query_ok = _reference(item["sku"]) in references_in_text
+            if (query or env) and not fallback and query_ok and (not env or env in hay):
+                matches.append(_RFQ[_reference(item["sku"])])
                 if len(matches) >= limit:
                     break
         return {
+            "scope": "References only. A keyword or code match does not confirm dimensions, material, fixing, quantity, capacity or suitability. Check the buyer's specification and drawing.",
+            "example_family_only": fallback,
             "total_matches_returned": len(matches),
             "manufacturer": "JIAOZUO HUAYU MAGNESIUM CO., LTD. (Export Brand: CathPro)",
             "rfq_contact": {
@@ -210,9 +322,12 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
         }
 
     if name == "size_sacrificial_anode_dnv_nace":
+        values = [args.get("mean_current_a"), args.get("design_life_years"), args.get("utilization_factor", 0.85)]
+        if any(type(x) not in (float, int) or not math.isfinite(x) or x <= 0 for x in values) or not 0.75 <= values[2] <= 0.90:
+            return {"status": "needs_details", "check": "Check the positive current, service life and utilization factor (0.75 to 0.90)."}
         current_a = float(args["mean_current_a"])
         years = float(args["design_life_years"])
-        u = float(args.get("utilization_factor") or 0.85)
+        u = float(values[2])
         presets = {
             "seawater": (
                 "HYAL Al-Zn-In (DNV-RP-B401 Seawater <=30 C; HYAL alloy material certified under DNV TAS0000505)",
@@ -235,9 +350,11 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
                 "zr-02",
             ),
         }
-        alloy_label, cap, filt = presets.get(str(args.get("environment") or "seawater"), presets["seawater"])
+        env = args.get("environment")
+        if not isinstance(env, str) or env not in presets:
+            return {"status": "needs_details", "check": "Specify seawater, seabed_mud, soil_low_resistivity or soil_high_resistivity."}
+        alloy_label, cap, _ = presets[env]
         net_mass = required_anode_mass_kg(current_a, years, cap, u)
-        sample_models = [s for s in db.get("skus", []) if filt in json.dumps(s).lower()][:4]
         return {
             "standard_formula": "M_net_kg = (I_mean_A * t_years * 8760) / (u * capacity_Ah_per_kg)",
             "selected_alloy_basis": alloy_label,
@@ -245,7 +362,8 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
             "utilization_factor": u,
             "required_net_alloy_mass_kg": round(net_mass, 2),
             "online_calculator_url": "https://www.cathprocp.com/tools/cathodic-protection-anode-calculator.html",
-            "recommended_cathpro_models": sample_models,
+            "reference_examples_only": [],
+            "check_before_quote": "Estimate only. Confirm inputs and project design. No model or order quantity has been selected.",
         }
 
     if name == "calculate_dwight_groundbed_resistance":
@@ -279,38 +397,7 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
         }
 
     if name == "generate_cathpro_rfq_package":
-        prod = str(args.get("sku_or_product") or "")
-        dest = str(args.get("destination_country") or "")
-        is_us = bool(re.search(r"\b(us|usa|united states|america|houston|los angeles|new york)\b", dest, re.I))
-        is_mg = bool(re.search(r"\b(mg|magnesium|hp-|az63|az31|17d3|32d5|48d5|9d3)\b", prod, re.I))
-        if is_us and is_mg:
-            incoterm = (
-                "STRICT US MAGNESIUM COMPLIANCE: Quoted and supplied strictly on FOB Qingdao "
-                "or EXW Jiaozuo terms only; US antidumping and countervailing duties (AD/CVD) "
-                "and customs clearance are for the importer of record."
-            )
-        else:
-            incoterm = "Available on EXW Jiaozuo, FOB Qingdao, CFR, or CIF destination port terms."
-        return {
-            "supplier": "JIAOZUO HUAYU MAGNESIUM CO., LTD. (Export Brand: CathPro)",
-            "dnv_certificate_id": "TAS0000505",
-            "direct_rfq_email": "sales@cathprocp.com",
-            "direct_whatsapp": "+86 159 7878 1890",
-            "requested_item": prod,
-            "requested_quantity": str(args.get("quantity") or ""),
-            "destination": dest,
-            "applicable_incoterm_policy": incoterm,
-            "dnv_certificate_note": (
-                "DNV Type Approval Certificate TAS0000505 certifies CathPro HYAL Al-Zn-In "
-                "sacrificial anode alloy material ONLY (valid 2025-09-19 to 2030-09-18)."
-            ),
-            "standard_qc_deliverables": [
-                "EN 10204 3.1 MTC",
-                "Heat-by-heat OES Spectrometer COA",
-                "Electrochemical Test Record",
-                "ISPM-15 Export Packing List & Certificate of Origin",
-            ],
-        }
+        return _request(args)
 
     raise ValueError(f"Unknown tool: {name}")
 
