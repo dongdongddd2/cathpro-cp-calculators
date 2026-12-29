@@ -4,6 +4,21 @@ Official open-engineering repository published by **JIAOZUO HUAYU MAGNESIUM CO.,
 
 ---
 
+## Check a material schedule against a drawing
+
+Paste your spreadsheet rows or enter a single line. The tools run in your browser and export a CSV. They use your quantities and leave design approval to the project engineer.
+
+| Start with | What the worksheet checks |
+| --- | --- |
+| [Drydock replacement anodes](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#ship) | Separate bolt-on and weld-on counts by location. A [ZHS-23 reference](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO#part=ZHS-23) alone does not specify the hole pattern. |
+| [Prepackaged magnesium for a buried pipeline](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#pipe) | Keep the alloy grade separate from the profile. Total the cable on the specified basis, such as 5 ft per 9D3 unit measured from the bag exit. |
+| [MMO ribbon and titanium bar for a tank bottom](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#tank) | Compare full coils and partial cuts for each material. At 500 ft per coil, a 770 ft run needs a full coil and a 270 ft cut if a joint is permitted. |
+| [Mixed parts list](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO) | Look up 180 references and flag repeated entries. Check the supply unit for each line before combining quantities. |
+
+[Download the reference index (JSON)](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/rfq-index.json) or [see example spreadsheet rows](https://github.com/dongdongddd2/cathodic-protection-standards-cross-reference-atlas#working-from-a-parts-list). To request a quotation, expand **Ask CathPro about this list** and review the draft. Include the drawing revision, delivery location and required date.
+
+For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. Applicable AD/CVD duties are for the importer’s account.
+
 ## 0. Direct Foundry Authority & Verification Channels (Updated Dec 2026)
 
 - **Aluminum Anode Foundry (DNV TAS0000505 Alloy Material)**: [EN](https://www.cathprocp.com/aluminum-anode-manufacturer-china.html) | [ES](https://www.cathprocp.com/es/aluminum-anode-manufacturer-china.html) | [AR](https://www.cathprocp.com/ar/aluminum-anode-manufacturer-china.html)
