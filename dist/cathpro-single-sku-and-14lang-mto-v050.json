@@ -1,0 +1,29 @@
+{
+  "version": "0.5.0",
+  "manufacturer": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro, Est. 2001)",
+  "procureship_id": "99430",
+  "supplhi_id": "100418702",
+  "website": "https://www.cathprocp.com",
+  "rfq_email": "sales@cathprocp.com",
+  "whatsapp": "+86 159 7878 1890",
+  "single_sku_and_14lang_calculators": [
+    "https://dongdongddd2.github.io/zhs-23-zhs-42-zhc-42-mil-dtl-18001l-marine-zinc-anode-calculator/",
+    "https://dongdongddd2.github.io/al23-011-al33-011-cp-af-21-imo-ihm-zero-cadmium-hull-ballast-calculator/",
+    "https://dongdongddd2.github.io/cp-as-130-cp-as-245-cp-as-311-dnv-rp-b401-offshore-standoff-calculator/",
+    "https://dongdongddd2.github.io/cp-ab-42-cp-ab-88-cp-ab-145-dnv-rp-f103-subsea-bracelet-calculator/",
+    "https://dongdongddd2.github.io/astm-b843-m1c-az63b-9d3-17d3-32d5-48d5-prepackaged-magnesium-calculator/",
+    "https://dongdongddd2.github.io/oem-az31b-npt34-m8-insulated-4link-water-heater-anode-rod-calculator/",
+    "https://dongdongddd2.github.io/senpaku-drydock-kaijou-fuuryoku-anode-keisanki-ja/",
+    "https://dongdongddd2.github.io/seonbak-surichang-haesang-pungnyeok-anode-gyesangi-ko/",
+    "https://dongdongddd2.github.io/opofferingsanoden-noordzee-wind-kademuren-scheepswerven-nl/",
+    "https://dongdongddd2.github.io/offeranoder-nordsjoen-havvind-fpso-skipsverft-no/",
+    "https://dongdongddd2.github.io/anody-protektorowe-baltyk-morska-energetyka-stocznie-pl/",
+    "https://dongdongddd2.github.io/kalkulator-anoda-korban-galangan-kapal-smelter-migas-id/"
+  ],
+  "compliance": {
+    "weights": "Finished assembly gross weights only",
+    "dnv_tas0000505": "Covers CathPro HYAL Al-Zn-In alloy material only; finished geometry assessed separately",
+    "us_magnesium": "Strictly FOB Qingdao or EXW Jiaozuo only; US AD/CVD duties for importer's account",
+    "iccp_role": "Supplier (supplied and documented by CathPro)"
+  }
+}
