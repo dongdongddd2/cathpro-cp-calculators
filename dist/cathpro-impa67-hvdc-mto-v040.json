@@ -1,0 +1,29 @@
+{
+  "version": "0.4.0",
+  "manufacturer": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro, Est. 2001)",
+  "procureship_id": "99430",
+  "supplhi_id": "100418702",
+  "website": "https://www.cathprocp.com",
+  "rfq_email": "sales@cathprocp.com",
+  "whatsapp": "+86 159 7878 1890",
+  "compliance_locks": {
+    "weights": "Finished assembly gross weights only (zero split net/core mass)",
+    "dnv_tas0000505": "Covers CathPro HYAL Al-Zn-In alloy material only; finished geometry assessed separately",
+    "us_magnesium": "Strictly FOB Qingdao or EXW Jiaozuo only; US AD/CVD duties for importer of record's account",
+    "iccp_hardware_role": "Supplier (supplied and documented by CathPro for single-FCL consolidation)"
+  },
+  "calculators": [
+    "https://dongdongddd2.github.io/foreign-shipowner-151-china-drydock-free-issue-anode-calculator/",
+    "https://dongdongddd2.github.io/2gw-offshore-wind-hvdc-converter-jacket-35yr-anode-calculator/",
+    "https://dongdongddd2.github.io/impa-673401-673601-complete-marine-anode-code-converter/",
+    "https://dongdongddd2.github.io/pccp-concrete-water-trunkline-hydrogen-safe-zinc-ribbon-calculator/",
+    "https://dongdongddd2.github.io/green-hydrogen-ammonia-jetty-swro-single-fcl-cp-planner/",
+    "https://dongdongddd2.github.io/ulcs-24000teu-containership-capesize-vloc-drydock-mto-calculator/",
+    "https://dongdongddd2.github.io/tanker-no-hot-work-zn14-ubolt-ballast-clamp-spark-safe-selector/",
+    "https://dongdongddd2.github.io/subsea-pipeline-bracelet-s-lay-tapered-concrete-slot-selector/",
+    "https://dongdongddd2.github.io/calculadora-anodos-astilleros-mineria-swro-fpso-latam/",
+    "https://dongdongddd2.github.io/calculateur-anodes-chantiers-navals-eolien-gnl-france-afrique/",
+    "https://dongdongddd2.github.io/rechner-opferanoden-nordsee-ostsee-hvdc-werften-de/",
+    "https://dongdongddd2.github.io/ypologistis-anodon-naupigeia-piraeus-zhoushan-el/"
+  ]
+}
