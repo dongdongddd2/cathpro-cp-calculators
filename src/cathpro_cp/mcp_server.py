@@ -464,14 +464,31 @@ def handle_message(msg: Any) -> Optional[Dict[str, Any]]:
             db = _load_db()
             if uri == "cathpro://company/verified-profile":
                 payload: Any = {
-                    "legal_name": "JIAOZUO HUAYU MAGNESIUM CO., LTD.",
+                    "legal_name": "Jiaozuo Huayu Magnesium Co., Ltd.",
                     "export_brand": "CathPro",
-                    "dnv_certificate_id": "TAS0000505",
+                    "plant_address": "No. 218 Hetang Road, Wuzhi County, Jiaozuo, Henan 454950, China",
                     "established": "2001-03-23",
+                    "unified_social_credit_code": "91410823737419818H",
+                    "manufactured_in_house_lines": [
+                        "HYAL Al-Zn-In aluminum sacrificial anodes",
+                        "ASTM B843 M1C & AZ63B cast and prepackaged magnesium anodes",
+                        "ASTM B418 Type I & Type II steel-core zinc ribbon",
+                        "ASTM B418 / EN ISO 9351 cast zinc sacrificial anodes",
+                        "Non-hazardous cathodic protection test stations (CP-TS-SS6/SS8/SS316L/CS5/AL5/FL6)",
+                    ],
+                    "supplied_lines_role_supplier": [
+                        "MMO titanium tubular, ribbon and flexible linear anodes, HSCI anodes & TRUs",
+                        "Reference electrodes, polarization coupons, explosion-proof/smart test stations & junction boxes",
+                        "Extruded water-heater magnesium anode rods & CP cables",
+                    ],
+                    "dnv_certificate_id": "TAS0000505",
+                    "dnv_tas0000505_scope": "HYAL Al-Zn-In sacrificial anode alloy material ONLY (valid 2025-09-19 to 2030-09-18)",
+                    "mee_discharge_permit_url": "https://permit.mee.gov.cn/perxxgkinfo/xkgkAction!xkgk.action?xkgk=getxxgkContent&dataid=be4a5dae97844377b1b11cd1e39c1cc8",
+                    "made_in_china_showroom_url": "https://www.made-in-china.com/showroom/b7b8519e86de96db",
+                    "workshop_verification_video_url": "https://www.cathprocp.com/media/workshop-verification/cathpro-wuzhi-five-line-workshop-verification.mp4",
                     "website": "https://www.cathprocp.com",
                     "email": "sales@cathprocp.com",
                     "whatsapp": "+86 159 7878 1890",
-                    "dnv_tas0000505_scope": "HYAL Al-Zn-In sacrificial anode alloy material ONLY",
                 }
             elif uri == "cathpro://alloys/specifications":
                 payload = db.get("alloys")

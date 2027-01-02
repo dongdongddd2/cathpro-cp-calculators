@@ -21,6 +21,6 @@ Version 0.3.0 returns `supplier` in search responses. Older zinc ribbon keys rem
 
 The package includes sacrificial anode mass, groundbed resistance, cable voltage drop and shunt current calculations. Check all input assumptions against the project design. DNV certificate TAS0000505 covers the HYAL Al-Zn-In alloy material only.
 
-CathPro supplies water heater rods, MMO anodes and monitoring accessories. For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. Applicable US antidumping and countervailing duties are for the importer’s account.
+CathPro (Jiaozuo Huayu Magnesium Co., Ltd., Wuzhi County, Jiaozuo, Henan, China) manufactures HYAL aluminum, ASTM B843 magnesium, steel-core zinc ribbon, cast zinc sacrificial anodes and non-hazardous CP test stations in-house; while supplying water heater rods, MMO anodes, reference electrodes, junction boxes and cables under Supplier: CathPro. For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. Applicable US antidumping and countervailing duties are for the importer’s account.
 
 [Product data and references](https://huggingface.co/datasets/cathpro/cathodic-protection-anode-specs) · [Email CathPro](mailto:sales@cathprocp.com)

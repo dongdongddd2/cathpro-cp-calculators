@@ -1,6 +1,6 @@
 # CathPro Open Cathodic Protection Engineering Calculators, 30-Mold 3D CAD (.STEP / .DXF) & Unlocked DNV / NACE Excel Workbooks
 
-[CathPro](https://www.cathprocp.com/) publishes these engineering tools and enquiry references. The registered company is Jiaozuo Huayu Magnesium Co., Ltd. DNV Type Approval Certificate **TAS0000505** covers the **HYAL Al-Zn-In sacrificial anode alloy material** only.
+[CathPro](https://www.cathprocp.com/) (export brand of **Jiaozuo Huayu Magnesium Co., Ltd.**, established 2001 in Wuzhi County, Jiaozuo, Henan, China) manufactures five core lines in-house—**HYAL Al-Zn-In aluminum, ASTM B843 magnesium, ASTM B418 steel-core zinc ribbon, cast zinc sacrificial anodes, and non-hazardous CP test stations**—and supplies MMO/ICCP hardware, reference electrodes, junction boxes, cables and water-heater magnesium rods under `Supplier: CathPro`. DNV Type Approval Certificate **TAS0000505** (valid `2025-09-19` to `2030-09-18`) covers the **HYAL Al-Zn-In sacrificial anode alloy material** only.
 
 ---
 
@@ -10,8 +10,8 @@ Choose a worksheet for the items on your drawing. Enter the quantities from your
 
 | Start with | What the worksheet checks |
 | --- | --- |
-| [Drydock replacement anodes](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#ship) | Separate bolt-on and weld-on counts by location. A [ZHS-23 reference](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO#part=ZHS-23) alone does not specify the hole pattern. [Record strap spacing and bolt centres separately](https://cathpro-hull-zinc.dongdongwang.chatgpt.site/). |
-| [Postes de medición para ductos · Español](https://postes-proteccion-catodica.dongdongwang.chatgpt.site/) | Suma los bornes, puentes y shunts de cada tipo de estación a partir del plano de conexiones. Exporta la lista en CSV. |
+| [Drydock replacement anodes](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#ship) | Separate bolt-on and weld-on counts by location. A [ZHS-23 reference](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO#part=ZHS-23) alone does not specify the hole pattern. [Check 24-month weld-on hull zinc strap & doubler fit](https://www.cathprocp.com/guides/drydock-24-month-weld-on-hull-zinc-anode-sizing-and-strap-fit.html). |
+| [Stainless CP test posts & flush test boxes](https://www.cathprocp.com/guides/pipeline-cp-test-station-and-flush-test-box-rfq-checklist.html) | Suma los bornes, puentes y shunts de cada tipo de estación a partir del plano de conexiones. Exporta la lista en CSV. |
 | [Prepackaged magnesium for a buried pipeline](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#pipe) | Keep the alloy grade separate from the profile. Total the cable on the specified basis, such as 5 ft per 9D3 unit measured from the bag exit. |
 | [MMO ribbon and titanium bar for a tank bottom](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#tank) | Compare full coils and partial cuts for each material. At 500 ft per coil, a 770 ft run needs a full coil and a 270 ft cut if a joint is permitted. |
 | [Mixed parts list](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO) | Look up 215 references and flag repeated entries. Check the supply unit for each line before combining quantities. |
@@ -22,7 +22,16 @@ For ZHS-23, enter one mounting pattern at a time and select **Copy draft**. In t
 
 For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. Applicable AD/CVD duties are for the importer’s account.
 
-## 0. Direct Foundry Authority & Verification Channels (Updated Dec 2026)
+## 0. Direct Five-Line Foundry Authority & Public Verification Registry (Updated Jan 2027)
+
+- **China MEE National Pollutant Discharge Permit Registry (In-House Al/Mg/Zn Casting, Zinc Ribbon Extrusion & Test Stations)**: https://permit.mee.gov.cn/perxxgkinfo/xkgkAction!xkgk.action?xkgk=getxxgkContent&dataid=be4a5dae97844377b1b11cd1e39c1cc8
+- **Made-in-China Audited Company Profile (`91410823737419818H`)**: https://www.made-in-china.com/showroom/b7b8519e86de96db
+- **Five-Line Real Wuzhi Workshop & Scale Verification Video**: https://www.cathprocp.com/media/workshop-verification/cathpro-wuzhi-five-line-workshop-verification.mp4
+- **Multi-Line Engineering & Verification Master Guides**:
+  - Aluminum Offshore/Harbor/SWRO: [OSW Monopile (<0.25 t)](https://www.cathprocp.com/guides/offshore-wind-monopile-standoff-aluminum-anode-dnv-rp-b401.html) | [Harbor Sheet Pile RFQ](https://www.cathprocp.com/guides/harbor-sheet-pile-weld-on-aluminum-anode-rfq-specification.html) | [Water Box Bolt-On Anodes](https://www.cathprocp.com/guides/heat-exchanger-waterbox-and-intake-screen-bolt-on-anodes.html)
+  - Zinc Ribbon AC Mitigation (USTB reports `2026(H/N)0035` & `2026(Q)0076`): [400 kV Corridor Design](https://www.cathprocp.com/guides/high-voltage-corridor-pipeline-ac-mitigation-zinc-ribbon-design.html) | [Standard vs Plus/Super Sizing](https://www.cathprocp.com/guides/zinc-ribbon-cross-section-sizing-standard-vs-plus-and-super.html) | [Extrusion Plant RFQ](https://www.cathprocp.com/guides/astm-b418-type-ii-zinc-ribbon-manufacturer-rfq-guide.html)
+  - Cast Marine Zinc: [Tug Uneven Wastage Check](https://www.cathprocp.com/guides/vessel-hull-and-sea-chest-zinc-anode-uneven-wastage-diagnosis.html) | [Shipyard Direct Foundry Audit](https://www.cathprocp.com/guides/shipyard-direct-foundry-sourcing-hull-and-ballast-zinc-anodes.html)
+  - CP Test Stations & Consolidated MTO / Tank-Bottom Packages: [Test Station RFQ](https://www.cathprocp.com/guides/pipeline-cp-test-station-and-flush-test-box-rfq-checklist.html) | [40 m Tank Bottom API RP 651](https://www.cathprocp.com/guides/api-rp-651-aboveground-storage-tank-bottom-cp-ribbon-grid-design.html) | [Single-Container CP Consolidation](https://www.cathprocp.com/guides/multi-item-cathodic-protection-package-consolidation-vs-split-po.html)
 
 - **Aluminum Anode Foundry (DNV TAS0000505 Alloy Material)**: [EN](https://www.cathprocp.com/aluminum-anode-manufacturer-china.html) | [ES](https://www.cathprocp.com/es/aluminum-anode-manufacturer-china.html) | [AR](https://www.cathprocp.com/ar/aluminum-anode-manufacturer-china.html)
 - **Magnesium Anode Foundry (ASTM B843 M1C / AZ63B)**: [EN](https://www.cathprocp.com/magnesium-anode-manufacturer-china.html) | [ES](https://www.cathprocp.com/es/magnesium-anode-manufacturer-china.html) | [AR](https://www.cathprocp.com/ar/magnesium-anode-manufacturer-china.html)
@@ -92,7 +101,7 @@ All 4 `.xlsx` workbooks have **100% transparent, unlocked cells** (zero VBA macr
 
 Zero-dependency Python library implementing core cathodic protection design formulas aligned with **DNV-RP-B401**, **NACE SP0169 / AMPP**, **ISO 15589**, and **H.B. Dwight (1936)** groundbed equations.
 
-- `required_anode_mass_kg`: DNV-RP-B401 / NACE SP0169 total net sacrificial anode mass from mean current demand, design life, electrochemical capacity (`Ah/kg`), and utilization factor (`u`).
+- `required_anode_mass_kg`: DNV-RP-B401 / NACE SP0169 total sacrificial anode electrochemical mass from mean current demand, design life, electrochemical capacity (`Ah/kg`), and utilization factor (`u`).
 - `dwight_vertical_anode_resistance_ohm`: H.B. Dwight single vertical cylindrical anode-to-earth resistance.
 - `multi_anode_groundbed_resistance_ohm`: Sunde parallel groundbed resistance with mutual interference crowding factor.
 - `dc_cable_voltage_drop_v`: Copper conductor DC loop resistance and voltage drop with temperature compensation.
@@ -114,7 +123,7 @@ mass_kg = required_anode_mass_kg(
     capacity_ah_per_kg=hyal["capacity_ah_per_kg"],
     utilization_factor=0.90,
 )
-print(f"Required net HYAL alloy mass: {mass_kg:.1f} kg")
+print(f"Required electrochemical HYAL mass: {mass_kg:.1f} kg")
 ```
 
 Run the Python unit tests:
@@ -151,7 +160,7 @@ Run `node test.js` to verify examples, unit conversions, rounding, and invalid i
 
 The Python package `cathpro-cp` includes a zero-dependency **Model Context Protocol (MCP)** server. Search 215 enquiry references, including 180 catalogue records. Check dimensions and the supply unit against your drawing. Legacy codes show a related reference for review. For example, look up `ZR-03` and check `ZR-STD-II` before preparing an enquiry. The tool prepares a draft and sends no messages.
 
-CathPro supplies the listed materials. Confirm the producer for each supplied item. DNV TAS0000505 covers HYAL Al-Zn-In sacrificial alloy material only. For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. US AD/CVD duties are for the importer's account.
+CathPro manufactures five core lines in-house at Wuzhi, Jiaozuo (HYAL Al-Zn-In aluminum, ASTM B843 magnesium, ASTM B418 steel-core zinc ribbon, cast zinc sacrificial anodes, and non-hazardous CP test stations) and supplies MMO/ICCP hardware, reference electrodes, junction boxes, cables and water-heater magnesium rods under Supplier: CathPro. DNV TAS0000505 (valid 2025-09-19 to 2030-09-18) covers HYAL Al-Zn-In sacrificial alloy material only. For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only; US anti-dumping and countervailing duties (AD/CVD) are for the buyer / importer of record's account.
 
 ```json
 {
