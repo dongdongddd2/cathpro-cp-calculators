@@ -1,6 +1,6 @@
 # CathPro Open Cathodic Protection Engineering Calculators, 30-Mold 3D CAD (.STEP / .DXF) & Unlocked DNV / NACE Excel Workbooks
 
-Official open-engineering repository published by **JIAOZUO HUAYU MAGNESIUM CO., LTD.** (International Export Brand: **[CathPro](https://www.cathprocp.com/)**, Est. 2001 · 26,700 m² Foundry · 10,000 MT/yr Sacrificial Anode Capacity · DNV Type Approval Certificate **TAS0000505** for `HYAL` Al-Zn-In alloy material).
+[CathPro](https://www.cathprocp.com/) publishes these engineering tools and enquiry references. The registered company is Jiaozuo Huayu Magnesium Co., Ltd. DNV Type Approval Certificate **TAS0000505** covers the **HYAL Al-Zn-In sacrificial anode alloy material** only.
 
 ---
 
@@ -14,7 +14,7 @@ Choose a worksheet for the items on your drawing. Enter the quantities from your
 | [Postes de medición para ductos · Español](https://postes-proteccion-catodica.dongdongwang.chatgpt.site/) | Suma los bornes, puentes y shunts de cada tipo de estación a partir del plano de conexiones. Exporta la lista en CSV. |
 | [Prepackaged magnesium for a buried pipeline](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#pipe) | Keep the alloy grade separate from the profile. Total the cable on the specified basis, such as 5 ft per 9D3 unit measured from the bag exit. |
 | [MMO ribbon and titanium bar for a tank bottom](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=REPO#tank) | Compare full coils and partial cuts for each material. At 500 ft per coil, a 770 ft run needs a full coil and a 270 ft cut if a joint is permitted. |
-| [Mixed parts list](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO) | Look up 180 references and flag repeated entries. Check the supply unit for each line before combining quantities. |
+| [Mixed parts list](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=REPO) | Look up 215 references and flag repeated entries. Check the supply unit for each line before combining quantities. |
 
 [Download the reference index (JSON)](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/rfq-index.json) or [see example spreadsheet rows](https://github.com/dongdongddd2/cathodic-protection-standards-cross-reference-atlas#working-from-a-parts-list). The drydock, pipeline, tank bottom and mixed parts worksheets accept spreadsheet rows and export CSV files. Expand **Ask CathPro about this list** in those worksheets to review the draft.
 
@@ -40,7 +40,7 @@ For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. Applica
 | Engineering Standard & Scope | Interactive Browser Calculator (Zero Login / Instant BOM & RFQ) |
 | :--- | :--- |
 | **DNV-RP-B401 (2021) / ISO 15589-2 / DNV-RP-F103** Offshore Jacket, OSW Monopile & Subsea Bracelet Sizing | [Open Offshore & Subsea Bracelet Calculator](https://www.cathprocp.com/tools/dnv-offshore-jacket-subsea-bracelet-calculator.html) |
-| **IMPA Chapter 67 (673401–673601) / MIL-DTL-18001L / IMO MEPC.379(80) IHM** Drydock MTO & Cd-Free HYAL Converter | [Open IMPA Ch.67 & IMO IHM Marine Calculator](https://www.cathprocp.com/tools/impa-67-marine-cadmium-free-anode-calculator.html) |
+| **IMPA Chapter 67 (673401–673601) / MIL-DTL-18001L / IMO MEPC.379(80) IHM** Drydock MTO & HYAL Converter | [Open IMPA Ch.67 & IMO IHM Marine Calculator](https://www.cathprocp.com/tools/impa-67-marine-cadmium-free-anode-calculator.html) |
 | **NACE SP0169 / ISO 15589-1 / DNV-RP-B401** Sacrificial Anode Mass & Service Life | [Open Sacrificial Anode Mass & Life Calculator](https://www.cathprocp.com/tools/cathodic-protection-anode-calculator.html) |
 | **NACE SP0177 / ASTM B418 Type II** Pipeline AC Mitigation Diamond Zinc Ribbon Sizing | [Open AC Mitigation Zinc Ribbon Calculator](https://www.cathprocp.com/tools/ac-mitigation-zinc-ribbon-calculator.html) |
 | **ISO 15589-1 / Dwight** Impressed Current (ICCP) Groundbed Resistance & Coke Breeze | [Open ICCP Groundbed & Rectifier Calculator](https://www.cathprocp.com/tools/impressed-current-groundbed-resistance-calculator.html) |
@@ -74,7 +74,7 @@ All 4 `.xlsx` workbooks have **100% transparent, unlocked cells** (zero VBA macr
 3. [`CathPro_NACE_SP0169_Buried_Pipeline_Mg_ZnRibbon_Calculator_2026.xlsx`](./excel-workbooks/CathPro_NACE_SP0169_Buried_Pipeline_Mg_ZnRibbon_Calculator_2026.xlsx)
 4. [`CathPro_IMPA67_MIL18001L_Marine_US_DutyFree_CrossRef_2026.xlsx`](./excel-workbooks/CathPro_IMPA67_MIL18001L_Marine_US_DutyFree_CrossRef_2026.xlsx)
 
-`DNV TAS0000505` covers `HYAL` Al-Zn-In alloy material only (`2,000 Ah/kg` seawater design capacity; `1,500 Ah/kg` seabed mud; 12-month test average `2,441 Ah/kg`).
+`DNV TAS0000505` covers `HYAL` Al-Zn-In alloy material only (design values at or below 30 °C are `2,000 Ah/kg` in seawater and `1,500 Ah/kg` in seabed mud).
 
 ---
 
@@ -149,7 +149,9 @@ Run `node test.js` to verify examples, unit conversions, rounding, and invalid i
 
 <!-- mcp-name: io.github.dongdongddd2/cathpro-cp-mcp -->
 
-Zero-dependency **Model Context Protocol (MCP)** server (`io.github.dongdongddd2/cathpro-cp-mcp`, distributed on PyPI inside `cathpro-cp` v0.2.0 and as a Node.js script) providing deterministic access to `180` verified CathPro anode SKUs, engineering calculations, and compliance guardrails (`DNV TAS0000505` material-only scope; US magnesium `FOB Qingdao / EXW` rule).
+The Python package `cathpro-cp` includes a zero-dependency **Model Context Protocol (MCP)** server. Search 215 enquiry references, including 180 catalogue records. Check dimensions and the supply unit against your drawing. Legacy codes show a related reference for review. For example, look up `ZR-03` and check `ZR-STD-II` before preparing an enquiry. The tool prepares a draft and sends no messages.
+
+CathPro supplies the listed materials. Confirm the producer for each supplied item. DNV TAS0000505 covers HYAL Al-Zn-In sacrificial alloy material only. For US magnesium orders, CathPro quotes FOB Qingdao or EXW Jiaozuo only. US AD/CVD duties are for the importer's account.
 
 ```json
 {

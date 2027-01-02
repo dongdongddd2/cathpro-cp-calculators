@@ -1,7 +1,7 @@
 """Zero-dependency Model Context Protocol (MCP) server (JSON-RPC 2.0 over stdio).
 
 Provides deterministic cathodic protection engineering calculations (DNV-RP-B401,
-NACE SP0169, H.B. Dwight 1936, IEC 60228) and 180 CathPro enquiry references.
+NACE SP0169, H.B. Dwight 1936, IEC 60228) and 215 CathPro enquiry references.
 """
 
 from __future__ import annotations
@@ -42,10 +42,17 @@ _RFQ_DATA = Path(__file__).resolve().parent / "data" / "rfq-index.json"
 _RFQ = {item["reference"].upper(): item for item in json.loads(_RFQ_DATA.read_text(encoding="utf-8"))}
 
 
+_SEARCH = json.loads(_RFQ_DATA.with_name("search.json").read_text(encoding="utf-8"))
+
+
 def _reference(sku: str) -> str:
-    return {"CP-MMO-T2510EPC STANDARD": "CP-MMO-T2510",
-            "CP-MMO-T3210EPC STANDARD": "CP-MMO-T3210",
-            "CP-MMO-C1515EPC STANDARD": "CP-MMO-C1515"}.get(sku.upper(), sku.upper())
+    key = re.sub(r"^(CP-MMO-(?:T3210|T2510|C1515))\s*EPC STANDARD$", r"\1", sku.strip().upper())
+    return _SEARCH["aliases"].get(key, key)
+
+
+def _check_label(key: str) -> str:
+    return ("Check " + key + " against the drawing. Related codes can differ in size or supply form. "
+            "Use the current reference only after checking the specification.")
 
 
 def _request(args: Dict[str, Any]) -> Dict[str, Any]:
@@ -59,7 +66,11 @@ def _request(args: Dict[str, Any]) -> Dict[str, Any]:
     quantity = field("quantity", 50)
     dest = field("destination_country", 120)
     detail = field("project_details", 700)
-    reference = _RFQ.get(_reference(product))
+    key = _reference(product)
+    if key != product.upper():
+        return {"status": "needs_details", "requested_item": product, "requested_quantity": quantity,
+                "check": _check_label(key)}
+    reference = _RFQ.get(key)
     family_only = _FAMILIES.get(product.upper())
     context = field("application", 24) or "general"
     prompts = {
@@ -98,11 +109,20 @@ def _request(args: Dict[str, Any]) -> Dict[str, Any]:
     elif not is_mg:
         prompt += " Confirm the product family. If this is magnesium for the US, check US magnesium terms before quoting."
     unit = reference["reference_unit"] if reference else "confirm"
-    if unit != "confirm" and match[2] not in (unit, unit.rstrip("s")) and not (unit == "m" and match[2] in ("metre","metres","meter","meters")):
-        prompt += " Confirm the requested unit against the catalogue unit (" + unit + "). Keep the buyer’s quantity unchanged."
+    form = ""
+    if reference:
+        allowed = {"m": ("m", "ft", "metre", "metres", "meter", "meters"),
+                   "pcs": ("pc", "pcs"), "sets": ("set", "sets"),
+                   "confirm": ("pc", "pcs", "set", "sets")}[unit]
+        if match[2] not in allowed:
+            expected = {"m": "m or ft", "confirm": "pcs or sets"}.get(unit, unit)
+            return {"status": "needs_details", "requested_item": product, "requested_quantity": quantity,
+                    "check": "Confirm the quantity in " + expected + ". " + reference["check_before_quote"]}
+        if key.startswith("AZ63B-") and unit == "confirm":
+            form = "Bare casting" if match[2].startswith("pc") else "Filled bag assembly"
     message = "\n".join(x for x in [
         "Please review this material request. Ref MCP-PY-" + context.upper(),
-        product + " • " + quantity, "Destination • " + dest, detail,
+        product + " • " + quantity, form, "Destination • " + dest, detail,
         terms if is_mg else "",
         "Please confirm the specification, price and lead time."
     ] if x)
@@ -131,7 +151,7 @@ TOOLS: List[Dict[str, Any]] = [
     {
         "name": "search_cathpro_anodes",
         "description": (
-            "Search 180 CathPro enquiry references "
+            "Search 215 CathPro enquiry references "
             "(HYAL Al-Zn-In, ASTM B843 Mg, ASTM B418 Type I/II Zn & Zinc Ribbon, "
             "MMO Tubular/Linear/Ribbon, Reference Electrodes, SS316L Test Stations) "
             "by keyword, environment, or standard."
@@ -141,7 +161,7 @@ TOOLS: List[Dict[str, Any]] = [
             "properties": {
                 "query": {
                     "type": "string",
-                    "description": 'Keyword, SKU, alloy, or standard (e.g. "ZR-03", "bracelet", "HP 32D5", "DNV", "MMO")',
+                    "description": 'Keyword, SKU, alloy, or standard (e.g. "ZR-STD-II", "bracelet", "HP 32D5", "DNV", "MMO")',
                 },
                 "environment": {
                     "type": "string",
@@ -243,7 +263,7 @@ TOOLS: List[Dict[str, Any]] = [
 RESOURCES: List[Dict[str, Any]] = [
     {
         "uri": "cathpro://company/verified-profile",
-        "name": "CathPro Verified Manufacturer Profile & Certifications",
+        "name": "CathPro Supplier Profile & Certification Scope",
         "mimeType": "application/json",
         "description": "Legal entity JIAOZUO HUAYU MAGNESIUM CO., LTD. (Brand: CathPro, Est. 2001), DNV TAS0000505 HYAL alloy material scope, and direct factory contact.",
     },
@@ -286,33 +306,34 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
         exact_only = exact in _RFQ
         references_in_text = {_reference(word.strip("(),:;")) for word in tokens} & _RFQ.keys()
         fallback = _FAMILIES.get(query.upper())
+        details = {_reference(x["sku"]): x for x in db["skus"]}
         matches = []
-        for item in db.get("skus", []):
-            hay = " ".join(
-                str(item.get(k) or "")
-                for k in (
-                    "sku",
-                    "product_family",
-                    "alloy_system",
-                    "governing_standard",
-                    "environment",
-                    "dimensions_spec",
-                    "application",
-                )
-            ).lower()
-            query_ok = (_reference(item["sku"]) == exact if exact_only else
-                        all(tok in hay for tok in tokens))
-            if not exact_only and references_in_text:
-                query_ok = _reference(item["sku"]) in references_in_text
+        for key, entry in _RFQ.items():
+            item = details.get(key, {})
+            hay = " ".join(str(v or "") for v in (
+                key, entry["family"], entry["material_group"], _SEARCH["terms"].get(key),
+                item.get("product_family"), item.get("alloy_system"), item.get("governing_standard"),
+                item.get("environment"), item.get("dimensions_spec"), item.get("application")
+            )).lower()
+            if exact_only:
+                query_ok = key == exact
+            elif references_in_text:
+                query_ok = key in references_in_text
+            else:
+                query_ok = all(tok in hay for tok in tokens)
             if (query or env) and not fallback and query_ok and (not env or env in hay):
-                matches.append(_RFQ[_reference(item["sku"])])
+                matches.append(entry)
                 if len(matches) >= limit:
                     break
+        scope = ("References only. A keyword or code match does not confirm dimensions, material, "
+                 "fixing, quantity, capacity or suitability. Check the buyer's specification and drawing.")
+        if exact_only and exact != query.upper():
+            scope += " " + _check_label(exact)
         return {
-            "scope": "References only. A keyword or code match does not confirm dimensions, material, fixing, quantity, capacity or suitability. Check the buyer's specification and drawing.",
+            "scope": scope,
             "example_family_only": fallback,
             "total_matches_returned": len(matches),
-            "manufacturer": "JIAOZUO HUAYU MAGNESIUM CO., LTD. (Export Brand: CathPro)",
+            "supplier": "CathPro (JIAOZUO HUAYU MAGNESIUM CO., LTD.)",
             "rfq_contact": {
                 "email": "sales@cathprocp.com",
                 "whatsapp": "+86 159 7878 1890",
@@ -347,7 +368,7 @@ def call_tool(name: str, args: Optional[Dict[str, Any]] = None) -> Dict[str, Any
             "soil_low_resistivity": (
                 "High-Purity Zinc ASTM B418 Type II (90% efficiency in soil)",
                 740.0,
-                "zr-02",
+                "zr-pls-ii",
             ),
         }
         env = args.get("environment")

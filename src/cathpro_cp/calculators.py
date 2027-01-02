@@ -45,11 +45,18 @@ ALLOY_LIBRARY: Dict[str, Dict[str, Union[float, str]]] = {
 }
 
 ZINC_RIBBON_PROFILES: Dict[str, Dict[str, Union[float, str]]] = {
-    "ZR-01": {"name": "Super", "width_mm": 31.75, "height_mm": 25.40, "unit_mass_kg_per_m": 3.570, "core_dia_mm": 4.70},
-    "ZR-02": {"name": "Plus", "width_mm": 22.23, "height_mm": 15.88, "unit_mass_kg_per_m": 1.785, "core_dia_mm": 3.43},
-    "ZR-03": {"name": "Standard", "width_mm": 14.28, "height_mm": 12.70, "unit_mass_kg_per_m": 0.893, "core_dia_mm": 3.30},
-    "ZR-04": {"name": "Small", "width_mm": 10.32, "height_mm": 8.73, "unit_mass_kg_per_m": 0.372, "core_dia_mm": 2.92},
+    "ZR-SUP-II": {"name": "Super", "width_mm": 31.75, "height_mm": 25.40, "unit_mass_kg_per_m": 3.570, "core_dia_mm": 4.70},
+    "ZR-PLS-II": {"name": "Plus", "width_mm": 22.23, "height_mm": 15.88, "unit_mass_kg_per_m": 1.785, "core_dia_mm": 3.43},
+    "ZR-STD-II": {"name": "Standard", "width_mm": 14.28, "height_mm": 12.70, "unit_mass_kg_per_m": 0.893, "core_dia_mm": 3.30},
+    "ZR-JNR-II": {"name": "Small", "width_mm": 10.32, "height_mm": 8.73, "unit_mass_kg_per_m": 0.372, "core_dia_mm": 2.92},
 }
+
+
+# Retain historical profile keys for callers using the original lookup table.
+ZINC_RIBBON_PROFILES["ZR-01"] = ZINC_RIBBON_PROFILES["ZR-SUP-II"]
+ZINC_RIBBON_PROFILES["ZR-02"] = ZINC_RIBBON_PROFILES["ZR-PLS-II"]
+ZINC_RIBBON_PROFILES["ZR-03"] = ZINC_RIBBON_PROFILES["ZR-STD-II"]
+ZINC_RIBBON_PROFILES["ZR-04"] = ZINC_RIBBON_PROFILES["ZR-JNR-II"]
 
 
 def required_anode_mass_kg(
